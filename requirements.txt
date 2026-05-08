@@ -1,0 +1,8 @@
+django
+django-environ
+stripe
+twilio
+pillow
+django-cors-headers
+gunicorn
+whitenoise

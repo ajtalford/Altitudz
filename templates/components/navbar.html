@@ -1,0 +1,29 @@
+<header class="header">
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-text">ALTITUDZ</span>
+        </a>
+        <div class="nav-links">
+            {% if nav_context == 'dashboard' %}
+                <a href="/" class="nav-link">Home</a>
+                <a href="{% url 'dashboard:index' %}" class="nav-link {% if active == 'overview' %}active{% endif %}">Overview</a>
+                <a href="{% url 'dashboard:conversations' %}" class="nav-link {% if active == 'conversations' %}active{% endif %}">Messages</a>
+                <a href="{% url 'dashboard:invoices' %}" class="nav-link {% if active == 'invoices' %}active{% endif %}">Invoices</a>
+                <a href="{% url 'dashboard:profile' %}" class="nav-link {% if active == 'profile' %}active{% endif %}">Profile</a>
+                <a href="{% url 'logout' %}" class="nav-cta nav-cta-outline">Sign Out</a>
+            {% else %}
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#stack" class="nav-link">Stack</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard:index' %}" class="nav-cta">Dashboard</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="nav-link">Client Portal</a>
+                    <a href="{% url 'website:demo_login' %}" class="nav-cta nav-cta-outline">Demo</a>
+                    <a href="#contact" class="nav-cta">Let's Talk</a>
+                {% endif %}
+            {% endif %}
+        </div>
+    </nav>
+</header>

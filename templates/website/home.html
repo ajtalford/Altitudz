@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body %}
+{% include "components/navbar.html" %}
+
+<!-- ── Hero ── -->
+<section class="hero">
+    <div id="constellation-canvas" class="constellation-bg"></div>
+    <div class="hero-inner">
+        <div class="hero-content">
+            <span class="hero-badge">Building Smart Communities</span>
+            <h1 class="hero-title">
+                We engineer the
+                <span class="gradient-text">intelligent systems</span>
+                that power tomorrow's communities.
+            </h1>
+            <p class="hero-subtitle">
+                Development. AI. Security. Release Management. Consulting.
+                From concept to production — Python-first, always.
+            </p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">View Our Work</a>
+                <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Stats ── -->
+<section class="stats">
+    <div class="stats-grid">
+        {% for stat in stats %}
+        <div class="stat-item">
+            <span class="stat-value">{{ stat.value }}</span>
+            <span class="stat-label">{{ stat.label }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ── Services ── -->
+<section id="services" class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">What We Do</span>
+            <h2 class="section-title">Services &amp; Expertise</h2>
+            <p class="section-subtitle">End-to-end engineering for organizations that demand reliability, security, and intelligence.</p>
+        </div>
+        <div class="services-grid">
+            {% for service in services %}
+            <div class="service-card fade-up">
+                <div class="service-icon">
+                    {% include "website/icons.html" with icon=service.icon %}
+                </div>
+                <h3 class="service-title">{{ service.title }}</h3>
+                <p class="service-desc">{{ service.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ── Projects ── -->
+<section id="projects" class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">Our Work</span>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">Real systems solving real problems — deployed, monitored, and battle-tested.</p>
+        </div>
+        <div class="projects-grid">
+            {% for project in projects %}
+            <div class="project-card fade-up">
+                <div class="project-category-wrap">
+                    <span class="project-category">{{ project.category }}</span>
+                </div>
+                <h3 class="project-title">{{ project.title }}</h3>
+                <p class="project-desc">{{ project.description }}</p>
+                <div class="tags">
+                    {% for tag in project.tags %}
+                    <span class="tag">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ── Stack ── -->
+<section id="stack" class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">Our Toolkit</span>
+            <h2 class="section-title">Technology Stack</h2>
+            <p class="section-subtitle">The Python ecosystem and the cloud platforms that power our work.</p>
+        </div>
+        <div class="stack-cloud">
+            {% for tech in stack %}
+            <span class="stack-pill fade-up">{{ tech }}</span>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ── Contact ── -->
+<section id="contact" class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">Start a Project</span>
+            <h2 class="section-title">Let's Build Something</h2>
+            <p class="section-subtitle">Whether you need an AI system, a secure platform, or a full engineering team — we're ready.</p>
+        </div>
+
+        {% if form_success %}
+        <div class="alert alert-success">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+            <span>Message sent! We'll get back to you within 24 hours.</span>
+        </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'website:contact' %}" class="form contact-form fade-up">
+            {% csrf_token %}
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" id="name" name="name" required class="form-input" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" name="email" required class="form-input" placeholder="you@company.com">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="service" class="form-label">Service Needed</label>
+                <select id="service" name="service" class="form-input form-select">
+                    <option value="">Select a service...</option>
+                    <option value="development">Development</option>
+                    <option value="ai">Artificial Intelligence</option>
+                    <option value="release">Release Management</option>
+                    <option value="security">Cyber Security</option>
+                    <option value="consulting">Consulting</option>
+                    <option value="datascience">Data Science</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="message" class="form-label">Message</label>
+                <textarea id="message" name="message" required rows="5" class="form-input form-textarea" placeholder="Tell us about your project..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+        </form>
+
+        <div class="contact-footer">
+            <span class="contact-or">or reach out directly</span>
+            <a href="mailto:hello@altitudz.dev" class="contact-email-link">hello@altitudz.dev</a>
+            <div class="contact-socials">
+                {% for social in socials %}
+                <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social.name }}" class="social-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="social-icon">
+                        <path d="{{ social.path }}"/>
+                    </svg>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% include "components/footer.html" %}
+
+<script src="{% static 'js/constellation.js' %}"></script>
+<script src="{% static 'js/animations.js' %}"></script>
+{% endblock %}

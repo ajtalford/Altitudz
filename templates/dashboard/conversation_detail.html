@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{{ conversation.subject }} — Altitudz{% endblock %}
+
+{% block body %}
+{% include "components/navbar.html" with nav_context="dashboard" active="conversations" %}
+
+<div class="dash-layout">
+    <main class="dash-main">
+        <div class="dash-welcome">
+            <div>
+                <a href="{% url 'dashboard:conversations' %}" class="link">&larr; Back to Messages</a>
+                <h1 class="dash-title" style="margin-top:0.5rem;">{{ conversation.subject }}</h1>
+            </div>
+            <span class="badge badge-{{ conversation.status }}">{{ conversation.get_status_display }}</span>
+        </div>
+
+        <!-- Messages -->
+        <div class="card">
+            <div class="card-body messages-list">
+                {% for msg in messages %}
+                <div class="message {% if msg.sender_type == 'staff' %}message-staff{% else %}message-client{% endif %}">
+                    <div class="message-header">
+                        <span class="message-sender">{% if msg.sender_type == 'staff' %}Altitudz Team{% else %}You{% endif %}</span>
+                        <span class="message-time">{{ msg.created_at|timesince }} ago</span>
+                    </div>
+                    <div class="message-body">{{ msg.content|linebreaksbr }}</div>
+                </div>
+                {% empty %}
+                <div class="empty-state">
+                    <p>No messages yet. Send the first one below.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Reply -->
+        <div class="card" style="margin-top:1rem;">
+            <div class="card-body">
+                <form method="post" class="form">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="content" class="form-label">Reply</label>
+                        <textarea id="content" name="content" required rows="4" class="form-input form-textarea" placeholder="Type your message..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Reply</button>
+                </form>
+            </div>
+        </div>
+    </main>
+</div>
+
+{% include "components/footer.html" %}
+{% endblock %}

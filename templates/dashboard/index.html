@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard — Altitudz{% endblock %}
+
+{% block body %}
+{% include "components/navbar.html" with nav_context="dashboard" active="overview" %}
+
+<div class="dash-layout">
+    <main class="dash-main">
+        <!-- Welcome -->
+        <div class="dash-welcome">
+            <div>
+                <h1 class="dash-title">Welcome back{% if user.first_name %}, {{ user.first_name }}{% endif %}</h1>
+                <p class="dash-subtitle">Here's what's happening with your projects.</p>
+            </div>
+            <a href="{% url 'dashboard:new_conversation' %}" class="btn btn-primary">New Message</a>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="dash-stats">
+            <div class="dash-stat-card">
+                <span class="dash-stat-label">Active Projects</span>
+                <span class="dash-stat-value">{{ active_projects }}</span>
+            </div>
+            <div class="dash-stat-card">
+                <span class="dash-stat-label">Open Conversations</span>
+                <span class="dash-stat-value">{{ open_conversations }}</span>
+            </div>
+            <div class="dash-stat-card">
+                <span class="dash-stat-label">Pending Invoices</span>
+                <span class="dash-stat-value">{{ pending_invoices }}</span>
+            </div>
+            <div class="dash-stat-card">
+                <span class="dash-stat-label">Unread Messages</span>
+                <span class="dash-stat-value">{{ unread_messages }}</span>
+            </div>
+        </div>
+
+        <!-- Two-column: Recent Messages + Invoices -->
+        <div class="dash-grid-2">
+            <!-- Recent Messages -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Recent Messages</h2>
+                    <a href="{% url 'dashboard:conversations' %}" class="link">View all</a>
+                </div>
+                <div class="card-body">
+                    {% if recent_conversations %}
+                        {% for convo in recent_conversations %}
+                        <a href="{% url 'dashboard:conversation_detail' convo.id %}" class="list-item">
+                            <div class="list-item-content">
+                                <span class="list-item-title">{{ convo.subject }}</span>
+                                <span class="list-item-meta">{{ convo.created_at|timesince }} ago</span>
+                            </div>
+                            <span class="badge badge-{{ convo.status }}">{{ convo.get_status_display }}</span>
+                        </a>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-state">
+                            <p>No conversations yet.</p>
+                            <a href="{% url 'dashboard:new_conversation' %}" class="link">Start one</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Recent Invoices -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Recent Invoices</h2>
+                    <a href="{% url 'dashboard:invoices' %}" class="link">View all</a>
+                </div>
+                <div class="card-body">
+                    {% if recent_invoices %}
+                        {% for inv in recent_invoices %}
+                        <div class="list-item">
+                            <div class="list-item-content">
+                                <span class="list-item-title">${{ inv.amount }}</span>
+                                <span class="list-item-meta">Due {{ inv.due_date|date:"M d, Y" }}</span>
+                            </div>
+                            <span class="badge badge-{{ inv.status }}">{{ inv.get_status_display }}</span>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-state">
+                            <p>No invoices yet.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+{% include "components/footer.html" %}
+{% endblock %}

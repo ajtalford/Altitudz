@@ -1,0 +1,151 @@
+from django.shortcuts import render, redirect
+
+
+SERVICES = [
+    {
+        "icon": "terminal",
+        "title": "Development",
+        "description": "Full-stack Python applications built for scale. FastAPI, Django — from prototype to production on GCP, Azure, and Railway.",
+    },
+    {
+        "icon": "brain",
+        "title": "Artificial Intelligence",
+        "description": "LLM pipelines, autonomous agents, RAG systems, and fine-tuned models. Turning research into deployed, revenue-generating products.",
+    },
+    {
+        "icon": "rocket",
+        "title": "Release Management",
+        "description": "CI/CD pipelines, GitHub Actions, Docker, Kubernetes. Automated testing, staged rollouts, and zero-downtime deployments.",
+    },
+    {
+        "icon": "shield",
+        "title": "Cyber Security",
+        "description": "Threat modeling, secure code review, penetration testing, and compliance. Building systems that are hardened from day one.",
+    },
+    {
+        "icon": "users",
+        "title": "Consulting",
+        "description": "Technical strategy for startups and enterprises. Architecture reviews, team mentoring, and AI adoption roadmaps.",
+    },
+    {
+        "icon": "chart",
+        "title": "Data Science",
+        "description": "Statistical modeling, predictive analytics, and data pipelines. Turning raw data into decisions with Python, Pandas, and PyTorch.",
+    },
+]
+
+STATS = [
+    {"value": "50+", "label": "Projects Delivered"},
+    {"value": "5+", "label": "Years Experience"},
+    {"value": "20+", "label": "Communities Built"},
+    {"value": "99.9%", "label": "Uptime Delivered"},
+]
+
+STACK = [
+    "Python", "FastAPI", "Django", "LangChain", "PyTorch",
+    "Docker", "Kubernetes", "Terraform", "GitHub Actions",
+    "GCP", "Azure", "AWS", "Railway",
+    "PostgreSQL", "Redis", "ChromaDB",
+    "Linux", "Bash", "Git",
+]
+
+PROJECTS = [
+    {
+        "title": "Autonomous Agent Platform",
+        "description": "Multi-agent orchestration system with tool use, memory, and real-time reasoning. Deployed on GCP Cloud Run serving 10k+ daily requests.",
+        "tags": ["Python", "LangChain", "FastAPI", "GCP"],
+        "category": "AI",
+    },
+    {
+        "title": "Enterprise RAG Pipeline",
+        "description": "Production retrieval-augmented generation handling 50k+ documents with hybrid search, re-ranking, and hallucination guardrails.",
+        "tags": ["Python", "ChromaDB", "OpenAI", "Docker"],
+        "category": "AI",
+    },
+    {
+        "title": "Zero-Trust Security Gateway",
+        "description": "API gateway with mTLS, JWT validation, rate limiting, and real-time threat detection. Reduced attack surface by 80%.",
+        "tags": ["Python", "FastAPI", "Redis", "Kubernetes"],
+        "category": "Security",
+    },
+    {
+        "title": "CI/CD Orchestration Engine",
+        "description": "Custom release management platform automating build, test, and deploy across 30+ microservices with rollback capabilities.",
+        "tags": ["GitHub Actions", "Docker", "Terraform", "Python"],
+        "category": "DevOps",
+    },
+    {
+        "title": "Community Intelligence Dashboard",
+        "description": "Real-time analytics platform tracking engagement, sentiment, and growth metrics across community channels.",
+        "tags": ["Django", "PostgreSQL", "D3.js", "WebSockets"],
+        "category": "Development",
+    },
+    {
+        "title": "Predictive Maintenance System",
+        "description": "ML pipeline processing IoT sensor data to predict equipment failures 72 hours in advance with 94% accuracy.",
+        "tags": ["PyTorch", "Pandas", "FastAPI", "Azure ML"],
+        "category": "Data Science",
+    },
+]
+
+SOCIAL_LINKS = [
+    {"name": "GitHub", "url": "https://github.com", "path": "M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"},
+    {"name": "LinkedIn", "url": "https://linkedin.com", "path": "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"},
+    {"name": "Twitter", "url": "https://twitter.com", "path": "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"},
+]
+
+
+def home(request):
+    return render(request, 'website/home.html', {
+        'services': SERVICES,
+        'stats': STATS,
+        'stack': STACK,
+        'projects': PROJECTS,
+        'socials': SOCIAL_LINKS,
+    })
+
+
+def contact(request):
+    if request.method == 'POST':
+        name = request.POST.get('name', '').strip()
+        email = request.POST.get('email', '').strip()
+        service = request.POST.get('service', '')
+        message = request.POST.get('message', '').strip()
+
+        if name and email and message:
+            # Create or find client
+            from clients.models import Client, IntakeForm
+            client, _ = Client.objects.get_or_create(
+                email=email,
+                defaults={'name': name, 'status': 'lead'},
+            )
+            IntakeForm.objects.create(
+                client=client,
+                form_data={
+                    'name': name,
+                    'email': email,
+                    'service': service,
+                    'message': message,
+                },
+                status='pending',
+            )
+
+        return render(request, 'website/home.html', {
+            'services': SERVICES,
+            'stats': STATS,
+            'stack': STACK,
+            'projects': PROJECTS,
+            'socials': SOCIAL_LINKS,
+            'form_success': True,
+        })
+
+    return redirect('website:home')
+
+
+def demo_login(request):
+    from django.contrib.auth import authenticate, login
+    user = authenticate(request, username='demo', password='demo1234')
+    if user:
+        login(request, user)
+        return redirect('dashboard:index')
+    return redirect('login')

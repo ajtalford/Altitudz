@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Profile — Altitudz{% endblock %}
+
+{% block body %}
+{% include "components/navbar.html" with nav_context="dashboard" active="profile" %}
+
+<div class="dash-layout">
+    <main class="dash-main">
+        <div class="dash-welcome">
+            <div>
+                <h1 class="dash-title">Profile</h1>
+                <p class="dash-subtitle">Your account and contact information.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                {% if client %}
+                <div class="profile-grid">
+                    <div class="profile-item">
+                        <span class="profile-label">Name</span>
+                        <span class="profile-value">{{ client.name }}</span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Email</span>
+                        <span class="profile-value">{{ client.email }}</span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Phone</span>
+                        <span class="profile-value">{{ client.phone|default:"Not set" }}</span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Company</span>
+                        <span class="profile-value">{{ client.company|default:"Not set" }}</span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Status</span>
+                        <span class="badge badge-{{ client.status }}">{{ client.get_status_display }}</span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Member Since</span>
+                        <span class="profile-value">{{ client.created_at|date:"F Y" }}</span>
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <p>No client profile linked to your account yet. Contact us to get set up.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+</div>
+
+{% include "components/footer.html" %}
+{% endblock %}

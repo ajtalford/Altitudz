@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Invoices — Altitudz{% endblock %}
+
+{% block body %}
+{% include "components/navbar.html" with nav_context="dashboard" active="invoices" %}
+
+<div class="dash-layout">
+    <main class="dash-main">
+        <div class="dash-welcome">
+            <div>
+                <h1 class="dash-title">Invoices</h1>
+                <p class="dash-subtitle">Your billing history and outstanding payments.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                {% if invoices %}
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Due Date</th>
+                                    <th>Created</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for inv in invoices %}
+                                <tr>
+                                    <td class="table-primary">${{ inv.amount }}</td>
+                                    <td><span class="badge badge-{{ inv.status }}">{{ inv.get_status_display }}</span></td>
+                                    <td>{{ inv.due_date|date:"M d, Y" }}</td>
+                                    <td class="table-muted">{{ inv.created_at|date:"M d, Y" }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <p>No invoices yet. They'll appear here once a project begins.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+</div>
+
+{% include "components/footer.html" %}
+{% endblock %}

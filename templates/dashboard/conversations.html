@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Messages — Altitudz{% endblock %}
+
+{% block body %}
+{% include "components/navbar.html" with nav_context="dashboard" active="conversations" %}
+
+<div class="dash-layout">
+    <main class="dash-main">
+        <div class="dash-welcome">
+            <div>
+                <h1 class="dash-title">Messages</h1>
+                <p class="dash-subtitle">Your conversations with the Altitudz team.</p>
+            </div>
+            <a href="{% url 'dashboard:new_conversation' %}" class="btn btn-primary">New Message</a>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                {% if conversations %}
+                    {% for convo in conversations %}
+                    <a href="{% url 'dashboard:conversation_detail' convo.id %}" class="list-item">
+                        <div class="list-item-content">
+                            <span class="list-item-title">{{ convo.subject }}</span>
+                            <span class="list-item-meta">{{ convo.created_at|timesince }} ago</span>
+                        </div>
+                        <span class="badge badge-{{ convo.status }}">{{ convo.get_status_display }}</span>
+                    </a>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <p>No conversations yet. Start one to get in touch with our team.</p>
+                        <a href="{% url 'dashboard:new_conversation' %}" class="btn btn-outline" style="margin-top:1rem;">New Message</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+</div>
+
+{% include "components/footer.html" %}
+{% endblock %}

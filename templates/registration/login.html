@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sign In — Altitudz{% endblock %}
+
+{% block body %}
+{% include "components/navbar.html" %}
+
+<section class="auth-section">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="section-badge">Client Portal</span>
+                <h1 class="auth-title">Welcome Back</h1>
+                <p class="auth-subtitle">Sign in to access your dashboard, conversations, and invoices.</p>
+            </div>
+
+            {% if form.errors %}
+            <div class="alert alert-error">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                <span>Invalid email or password. Please try again.</span>
+            </div>
+            {% endif %}
+
+            <form method="post" class="form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" id="username" name="username" required autofocus class="form-input" placeholder="Your username">
+                </div>
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" name="password" required class="form-input" placeholder="Your password">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+            </form>
+
+            <p class="auth-footer-text">
+                Need an account? <a href="#contact" class="link">Get in touch</a> and we'll set you up.
+            </p>
+        </div>
+    </div>
+</section>
+
+{% include "components/footer.html" %}
+{% endblock %}
