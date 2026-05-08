@@ -23,8 +23,8 @@
                 {% if user.is_authenticated %}
                     <a href="{% url 'dashboard:index' %}" class="nav-cta">Dashboard</a>
                 {% else %}
-                    <a href="{% url 'login' %}" class="nav-link">Client Portal</a>
                     <a href="#contact" class="nav-cta">Let's Talk</a>
+                    <a href="{% url 'login' %}" class="nav-cta nav-cta-outline">Login</a>
                 {% endif %}
             {% endif %}
         </div>
