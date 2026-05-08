@@ -35,8 +35,14 @@
                 <button type="submit" class="btn btn-primary btn-full">Sign In</button>
             </form>
 
+            <div class="auth-divider">
+                <span>or</span>
+            </div>
+
+            <a href="{% url 'website:demo_login' %}" class="btn btn-outline btn-full">Try the Demo</a>
+
             <p class="auth-footer-text">
-                Need an account? <a href="#contact" class="link">Get in touch</a> and we'll set you up.
+                Need an account? <a href="/#contact" class="link">Get in touch</a> and we'll set you up.
             </p>
         </div>
     </div>

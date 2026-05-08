@@ -1,5 +1,6 @@
 django
 django-environ
+psycopg2-binary
 stripe
 twilio
 pillow

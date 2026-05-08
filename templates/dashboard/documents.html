@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Documents — Altitudz{% endblock %}
+
+{% block body %}
+{% include "components/navbar.html" with nav_context="dashboard" active="documents" %}
+
+<div class="dash-layout">
+    <main class="dash-main">
+        <div class="dash-welcome">
+            <div>
+                <h1 class="dash-title">Documents</h1>
+                <p class="dash-subtitle">Your intake forms and project documents.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                {% if intake_forms %}
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Status</th>
+                                <th>Submitted</th>
+                                <th>Message</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for form in intake_forms %}
+                            <tr>
+                                <td class="table-primary">{{ form.form_data.service|default:"General" }}</td>
+                                <td><span class="badge badge-{{ form.status }}">{{ form.get_status_display }}</span></td>
+                                <td class="table-muted">{{ form.submitted_at|date:"M d, Y" }}</td>
+                                <td>{{ form.form_data.message|truncatewords:12|default:"—" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <p>No documents yet. Submit a contact form to get started.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+</div>
+
+{% include "components/footer.html" %}
+{% endblock %}
