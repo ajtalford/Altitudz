@@ -149,3 +149,58 @@ def demo_login(request):
         login(request, user)
         return redirect('dashboard:index')
     return redirect('login')
+
+
+import json
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from django.conf import settings
+
+
+SYSTEM_PROMPT = """You are the Altitudz AI assistant — a helpful, concise chatbot on the Altitudz website.
+
+Altitudz builds smart communities through:
+- Development: Full-stack Python apps (FastAPI, Django), deployed on GCP, Azure, Railway
+- Artificial Intelligence: LLM pipelines, autonomous agents, RAG systems, fine-tuned models
+- Release Management: CI/CD, GitHub Actions, Docker, Kubernetes, zero-downtime deployments
+- Cyber Security: Threat modeling, secure code review, penetration testing, compliance
+- Consulting: Technical strategy, architecture reviews, team mentoring, AI adoption roadmaps
+- Data Science: Statistical modeling, predictive analytics, Python/Pandas/PyTorch
+
+Keep responses short (2-3 sentences max). Be friendly and professional.
+If someone asks about pricing, tell them to fill out the contact form or email hello@altitudz.dev.
+If you don't know something specific, say so and suggest they reach out directly."""
+
+
+@csrf_exempt
+def chat(request):
+    if request.method != 'POST':
+        return JsonResponse({'error': 'POST only'}, status=405)
+
+    try:
+        data = json.loads(request.body)
+        message = data.get('message', '').strip()
+        if not message:
+            return JsonResponse({'error': 'Empty message'}, status=400)
+
+        api_key = settings.ANTHROPIC_API_KEY
+        if not api_key:
+            return JsonResponse({
+                'reply': "I'm not configured yet. Please reach out to hello@altitudz.dev directly!"
+            })
+
+        import anthropic
+        client = anthropic.Anthropic(api_key=api_key)
+        response = client.messages.create(
+            model="claude-haiku-4-5-20251001",
+            max_tokens=256,
+            system=SYSTEM_PROMPT,
+            messages=[{"role": "user", "content": message}],
+        )
+        reply = response.content[0].text
+        return JsonResponse({'reply': reply})
+
+    except Exception as e:
+        return JsonResponse({
+            'reply': "Sorry, I'm having trouble right now. Please try the contact form or email hello@altitudz.dev."
+        })
