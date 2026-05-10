@@ -106,38 +106,40 @@ def home(request):
 
 
 def contact(request):
-    if request.method == 'POST':
-        name = request.POST.get('name', '').strip()
-        email = request.POST.get('email', '').strip()
-        service = request.POST.get('service', '')
-        message = request.POST.get('message', '').strip()
+    from django.contrib import messages as django_messages
+    from .forms import ContactForm
+    from clients.models import Client, IntakeForm
 
-        if name and email and message:
-            # Create or find client
-            from clients.models import Client, IntakeForm
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            data = form.cleaned_data
             client, _ = Client.objects.get_or_create(
-                email=email,
-                defaults={'name': name, 'status': 'lead'},
+                email=data['email'],
+                defaults={'name': data['name'], 'status': 'lead'},
             )
             IntakeForm.objects.create(
                 client=client,
                 form_data={
-                    'name': name,
-                    'email': email,
-                    'service': service,
-                    'message': message,
+                    'name': data['name'],
+                    'email': data['email'],
+                    'service': data['service'],
+                    'message': data['message'],
                 },
                 status='pending',
             )
-
-        return render(request, 'website/home.html', {
-            'services': SERVICES,
-            'stats': STATS,
-            'stack': STACK,
-            'projects': PROJECTS,
-            'socials': SOCIAL_LINKS,
-            'form_success': True,
-        })
+            django_messages.success(request, 'Message sent! We\'ll get back to you within 24 hours.')
+            return redirect('website:home')
+        else:
+            django_messages.error(request, 'Please fix the errors below and try again.')
+            return render(request, 'website/home.html', {
+                'services': SERVICES,
+                'stats': STATS,
+                'stack': STACK,
+                'projects': PROJECTS,
+                'socials': SOCIAL_LINKS,
+                'contact_form': form,
+            })
 
     return redirect('website:home')
 

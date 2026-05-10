@@ -31,10 +31,9 @@ class ContactFormTest(TestCase):
             "name": "Jane Doe",
             "email": "jane@test.com",
             "service": "ai",
-            "message": "I need an AI agent",
+            "message": "I need an AI agent built for my team",
         })
-        self.assertEqual(resp.status_code, 200)
-        self.assertContains(resp, "Message sent")
+        self.assertEqual(resp.status_code, 302)
         self.assertEqual(Client.objects.count(), 1)
         self.assertEqual(Client.objects.first().name, "Jane Doe")
         self.assertEqual(IntakeForm.objects.count(), 1)
@@ -47,7 +46,7 @@ class ContactFormTest(TestCase):
         Client.objects.create(name="Existing", email="jane@test.com", status="active")
         self.client.post("/contact/", {
             "name": "Jane Doe", "email": "jane@test.com",
-            "service": "consulting", "message": "Follow up",
+            "service": "consulting", "message": "Follow up on our last conversation",
         })
         self.assertEqual(Client.objects.count(), 1)
         self.assertEqual(IntakeForm.objects.count(), 1)

@@ -12,6 +12,16 @@
     {% block extra_css %}{% endblock %}
 </head>
 <body>
+    {% if messages %}
+    <div class="toast-container">
+        {% for message in messages %}
+        <div class="toast toast-{{ message.tags }}" onclick="this.remove()">
+            <span>{{ message }}</span>
+            <button class="toast-close">&times;</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
     {% block body %}{% endblock %}
     {% block extra_js %}{% endblock %}
 </body>

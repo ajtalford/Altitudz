@@ -167,28 +167,36 @@ def subscriptions(request):
 
 @login_required
 def conversations(request):
+    from django.core.paginator import Paginator
     client = _get_client(request.user)
-    convos = Conversation.objects.filter(client=client).order_by('-created_at') if client else []
+    convos = Conversation.objects.filter(client=client).order_by('-created_at') if client else Conversation.objects.none()
+    paginator = Paginator(convos, 10)
+    page = paginator.get_page(request.GET.get('page'))
     return render(request, 'dashboard/conversations.html', {
         'nav_context': 'dashboard',
-        'conversations': convos,
+        'conversations': page,
     })
 
 
 @login_required
 def conversation_detail(request, pk):
+    from django.contrib import messages as django_messages
+    from .forms import ReplyForm
     client = _get_client(request.user)
     convo = get_object_or_404(Conversation, pk=pk, client=client)
 
     if request.method == 'POST':
-        content = request.POST.get('content', '').strip()
-        if content:
+        form = ReplyForm(request.POST)
+        if form.is_valid():
             Message.objects.create(
                 conversation=convo,
                 sender_type='client',
-                content=content,
+                content=form.cleaned_data['content'],
             )
+            django_messages.success(request, 'Reply sent.')
             return redirect('dashboard:conversation_detail', pk=convo.pk)
+    else:
+        form = ReplyForm()
 
     messages_list = convo.messages.order_by('created_at')
     messages_list.filter(sender_type='staff', read=False).update(read=True)
@@ -197,37 +205,50 @@ def conversation_detail(request, pk):
         'nav_context': 'dashboard',
         'conversation': convo,
         'messages': messages_list,
+        'form': form,
     })
 
 
 @login_required
 def new_conversation(request):
+    from django.contrib import messages as django_messages
+    from .forms import NewConversationForm
     client = _get_client(request.user)
 
     if request.method == 'POST' and client:
-        subject = request.POST.get('subject', '').strip()
-        content = request.POST.get('content', '').strip()
-        if subject and content:
+        form = NewConversationForm(request.POST)
+        if form.is_valid():
             convo = Conversation.objects.create(
-                client=client, subject=subject, status='open',
+                client=client,
+                subject=form.cleaned_data['subject'],
+                status='open',
             )
             Message.objects.create(
-                conversation=convo, sender_type='client', content=content,
+                conversation=convo,
+                sender_type='client',
+                content=form.cleaned_data['content'],
             )
+            django_messages.success(request, 'Message sent!')
             return redirect('dashboard:conversation_detail', pk=convo.pk)
+    else:
+        form = NewConversationForm()
 
     return render(request, 'dashboard/new_conversation.html', {
         'nav_context': 'dashboard',
+        'form': form,
     })
 
 
 @login_required
 def invoices(request):
+    from django.core.paginator import Paginator
     client = _get_client(request.user)
-    inv_list = Invoice.objects.filter(client=client).order_by('-created_at') if client else []
+    inv_list = Invoice.objects.filter(client=client).order_by('-created_at') if client else Invoice.objects.none()
+    paginator = Paginator(inv_list, 10)
+    page = paginator.get_page(request.GET.get('page'))
     return render(request, 'dashboard/invoices.html', {
         'nav_context': 'dashboard',
-        'invoices': inv_list,
+        'invoices': page,
     })
 
 

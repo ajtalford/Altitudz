@@ -709,6 +709,66 @@ ul { list-style: none; }
     height: 24px;
 }
 
+/* ── Toast Notifications ── */
+.toast-container {
+    position: fixed;
+    top: 5rem;
+    right: 1.5rem;
+    z-index: 300;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    animation: toast-in 0.3s var(--ease);
+    min-width: 280px;
+    max-width: 400px;
+}
+
+.toast-success {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: var(--green-light);
+}
+
+.toast-error {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #f87171;
+}
+
+.toast-warning {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    color: #fbbf24;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.6;
+}
+
+.toast-close:hover { opacity: 1; }
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
 /* ── Alerts ── */
 .alert {
     display: flex;
@@ -1289,6 +1349,47 @@ button.nav-cta-outline {
     font-weight: 800;
     color: var(--text-primary);
     font-family: var(--font-mono);
+}
+
+/* ── Pagination ── */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+}
+
+.pagination a, .pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 0.5rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    transition: all 0.2s var(--ease);
+}
+
+.pagination a:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.pagination .current {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--bg-primary);
+    font-weight: 700;
+}
+
+.pagination .disabled {
+    opacity: 0.3;
+    pointer-events: none;
 }
 
 /* ── Dashboard Stats 5-column for overview ── */
