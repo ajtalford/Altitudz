@@ -1,23 +1,23 @@
 {% if page_obj.has_other_pages %}
-<div class="pagination">
+<div class="join flex justify-center mt-8">
     {% if page_obj.has_previous %}
-    <a href="?page={{ page_obj.previous_page_number }}">&larr; Prev</a>
+    <a href="?page={{ page_obj.previous_page_number }}" class="join-item btn btn-sm bg-base-secondary border-emerald/10 text-slate-400 hover:border-emerald hover:text-emerald">&larr; Prev</a>
     {% else %}
-    <span class="disabled">&larr; Prev</span>
+    <span class="join-item btn btn-sm btn-disabled bg-base-secondary border-emerald/10 opacity-30">&larr; Prev</span>
     {% endif %}
 
     {% for num in page_obj.paginator.page_range %}
         {% if page_obj.number == num %}
-        <span class="current">{{ num }}</span>
+        <span class="join-item btn btn-sm bg-emerald border-emerald text-base-primary font-bold">{{ num }}</span>
         {% elif num > page_obj.number|add:"-3" and num < page_obj.number|add:"3" %}
-        <a href="?page={{ num }}">{{ num }}</a>
+        <a href="?page={{ num }}" class="join-item btn btn-sm bg-base-secondary border-emerald/10 text-slate-400 hover:border-emerald hover:text-emerald">{{ num }}</a>
         {% endif %}
     {% endfor %}
 
     {% if page_obj.has_next %}
-    <a href="?page={{ page_obj.next_page_number }}">Next &rarr;</a>
+    <a href="?page={{ page_obj.next_page_number }}" class="join-item btn btn-sm bg-base-secondary border-emerald/10 text-slate-400 hover:border-emerald hover:text-emerald">Next &rarr;</a>
     {% else %}
-    <span class="disabled">Next &rarr;</span>
+    <span class="join-item btn btn-sm btn-disabled bg-base-secondary border-emerald/10 opacity-30">Next &rarr;</span>
     {% endif %}
 </div>
 {% endif %}

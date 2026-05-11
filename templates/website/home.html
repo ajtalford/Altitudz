@@ -4,84 +4,88 @@
 {% block body %}
 {% include "components/navbar.html" %}
 
-<!-- ── Hero ── -->
-<section class="hero">
+<!-- Hero -->
+<section class="hero relative min-h-screen flex items-center overflow-hidden">
     <div id="constellation-canvas" class="constellation-bg"></div>
-    <div class="hero-inner">
-        <div class="hero-content">
-            <span class="hero-badge">Building Smart Communities</span>
-            <h1 class="hero-title">
+    <div class="relative z-10 max-w-container mx-auto px-8 pt-32 pb-16">
+        <div class="max-w-3xl">
+            <span class="badge badge-outline border-emerald/20 bg-emerald-dim text-emerald font-mono text-xs tracking-widest uppercase mb-6 animate-fade-down">Building Smart Communities</span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-100 leading-tight tracking-tight mb-6 animate-fade-up">
                 We engineer the
                 <span class="gradient-text">intelligent systems</span>
                 that power tomorrow's communities.
             </h1>
-            <p class="hero-subtitle">
+            <p class="text-lg text-slate-400 leading-relaxed max-w-xl mb-10 animate-fade-up animation-delay-150">
                 Development. AI. Security. Release Management. Consulting.
                 From concept to production — Python-first, always.
             </p>
-            <div class="hero-actions">
-                <a href="#projects" class="btn btn-primary">View Our Work</a>
-                <a href="#ask-ai" class="btn btn-outline">Ask Our AI</a>
-                <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            <div class="flex flex-wrap gap-4 animate-fade-up animation-delay-300">
+                <a href="#projects" class="btn bg-emerald text-base-primary hover:bg-emerald-light border-none shadow-lg shadow-emerald-glow hover:-translate-y-0.5 transition-all">View Our Work</a>
+                <a href="#ask-ai" class="btn btn-outline border-emerald/30 text-emerald hover:bg-emerald-dim hover:border-emerald hover:-translate-y-0.5 transition-all">Ask Our AI</a>
+                <a href="#contact" class="btn btn-outline border-emerald/30 text-emerald hover:bg-emerald-dim hover:border-emerald hover:-translate-y-0.5 transition-all">Get In Touch</a>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ── Stats ── -->
-<section class="stats">
-    <div class="stats-grid">
+<!-- Stats -->
+<section class="relative z-10 border-y border-emerald/10 bg-base-secondary/50 backdrop-blur-sm">
+    <div class="stats stats-horizontal w-full max-w-container mx-auto bg-transparent">
         {% for stat in stats %}
-        <div class="stat-item">
-            <span class="stat-value">{{ stat.value }}</span>
-            <span class="stat-label">{{ stat.label }}</span>
+        <div class="stat place-items-center">
+            <div class="stat-value text-emerald font-mono text-2xl lg:text-4xl">{{ stat.value }}</div>
+            <div class="stat-desc text-slate-500 text-xs uppercase tracking-widest font-medium mt-1">{{ stat.label }}</div>
         </div>
         {% endfor %}
     </div>
 </section>
 
-<!-- ── Services ── -->
-<section id="services" class="section">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-badge">What We Do</span>
-            <h2 class="section-title">Services &amp; Expertise</h2>
-            <p class="section-subtitle">End-to-end engineering for organizations that demand reliability, security, and intelligence.</p>
+<!-- Services -->
+<section id="services" class="py-28">
+    <div class="max-w-container mx-auto px-8">
+        <div class="text-center mb-16">
+            <span class="badge badge-outline border-emerald/20 bg-emerald-dim text-emerald font-mono text-xs tracking-widest uppercase">What We Do</span>
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-100 tracking-tight mt-4 mb-3">Services &amp; Expertise</h2>
+            <p class="text-base text-slate-500 max-w-xl mx-auto leading-relaxed">End-to-end engineering for organizations that demand reliability, security, and intelligence.</p>
         </div>
-        <div class="services-grid">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {% for service in services %}
-            <div class="service-card fade-up">
-                <div class="service-icon">
-                    {% include "website/icons.html" with icon=service.icon %}
+            <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm hover:border-emerald/30 hover:bg-emerald/5 hover:-translate-y-1.5 transition-all duration-300 group fade-up">
+                <div class="card-body">
+                    <div class="text-emerald mb-3 group-hover:text-emerald-light group-hover:scale-110 transition-all">
+                        {% include "website/icons.html" with icon=service.icon %}
+                    </div>
+                    <h3 class="card-title text-slate-100 text-lg">{{ service.title }}</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">{{ service.description }}</p>
                 </div>
-                <h3 class="service-title">{{ service.title }}</h3>
-                <p class="service-desc">{{ service.description }}</p>
             </div>
             {% endfor %}
         </div>
     </div>
 </section>
 
-<!-- ── Projects ── -->
-<section id="projects" class="section">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-badge">Our Work</span>
-            <h2 class="section-title">Featured Projects</h2>
-            <p class="section-subtitle">Real systems solving real problems — deployed, monitored, and battle-tested.</p>
+<!-- Projects -->
+<section id="projects" class="py-28">
+    <div class="max-w-container mx-auto px-8">
+        <div class="text-center mb-16">
+            <span class="badge badge-outline border-emerald/20 bg-emerald-dim text-emerald font-mono text-xs tracking-widest uppercase">Our Work</span>
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-100 tracking-tight mt-4 mb-3">Featured Projects</h2>
+            <p class="text-base text-slate-500 max-w-xl mx-auto leading-relaxed">Real systems solving real problems — deployed, monitored, and battle-tested.</p>
         </div>
-        <div class="projects-grid">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             {% for project in projects %}
-            <div class="project-card fade-up">
-                <div class="project-category-wrap">
-                    <span class="project-category">{{ project.category }}</span>
-                </div>
-                <h3 class="project-title">{{ project.title }}</h3>
-                <p class="project-desc">{{ project.description }}</p>
-                <div class="tags">
-                    {% for tag in project.tags %}
-                    <span class="tag">{{ tag }}</span>
-                    {% endfor %}
+            <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm hover:border-emerald/30 hover:-translate-y-1 transition-all duration-300 group {% if forloop.first or forloop.last %}md:col-span-2{% endif %} fade-up">
+                <div class="card-body">
+                    <div class="mb-2">
+                        <span class="badge badge-sm font-mono text-[0.65rem] tracking-wider uppercase bg-emerald-dim border-emerald/10 text-emerald">{{ project.category }}</span>
+                    </div>
+                    <h3 class="card-title text-slate-100 text-lg group-hover:text-emerald transition-colors">{{ project.title }}</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">{{ project.description }}</p>
+                    <div class="card-actions mt-3">
+                        {% for tag in project.tags %}
+                        <span class="badge badge-sm bg-emerald/[0.08] border-emerald/[0.12] text-emerald font-mono text-[0.7rem]">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
                 </div>
             </div>
             {% endfor %}
@@ -89,40 +93,42 @@
     </div>
 </section>
 
-<!-- ── Stack ── -->
-<section id="stack" class="section">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-badge">Our Toolkit</span>
-            <h2 class="section-title">Technology Stack</h2>
-            <p class="section-subtitle">The Python ecosystem and the cloud platforms that power our work.</p>
+<!-- Stack -->
+<section id="stack" class="py-28">
+    <div class="max-w-container mx-auto px-8">
+        <div class="text-center mb-16">
+            <span class="badge badge-outline border-emerald/20 bg-emerald-dim text-emerald font-mono text-xs tracking-widest uppercase">Our Toolkit</span>
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-100 tracking-tight mt-4 mb-3">Technology Stack</h2>
+            <p class="text-base text-slate-500 max-w-xl mx-auto leading-relaxed">The Python ecosystem and the cloud platforms that power our work.</p>
         </div>
-        <div class="stack-cloud">
+        <div class="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto">
             {% for tech in stack %}
-            <span class="stack-pill fade-up">{{ tech }}</span>
+            <span class="badge badge-lg bg-base-secondary/60 border-emerald/10 text-slate-300 font-medium hover:border-emerald hover:text-emerald hover:bg-emerald-dim hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-glow/30 transition-all duration-300 cursor-default py-4 px-5 fade-up">{{ tech }}</span>
             {% endfor %}
         </div>
     </div>
 </section>
 
-<!-- ── AI Chat Section ── -->
-<section id="ask-ai" class="section">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-badge">AI Assistant</span>
-            <h2 class="section-title">Ask Our AI</h2>
-            <p class="section-subtitle">Not sure what you need? Ask anything about our services, process, or tech stack.</p>
+<!-- AI Chat Section -->
+<section id="ask-ai" class="py-28">
+    <div class="max-w-container mx-auto px-8">
+        <div class="text-center mb-16">
+            <span class="badge badge-outline border-emerald/20 bg-emerald-dim text-emerald font-mono text-xs tracking-widest uppercase">AI Assistant</span>
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-100 tracking-tight mt-4 mb-3">Ask Our AI</h2>
+            <p class="text-base text-slate-500 max-w-xl mx-auto leading-relaxed">Not sure what you need? Ask anything about our services, process, or tech stack.</p>
         </div>
 
-        <div class="inline-chat fade-up">
-            <div class="inline-chat-messages" id="chat-messages">
-                <div class="chat-msg chat-msg-bot">
-                    <p>Hey! I'm the Altitudz AI assistant. Ask me about our services, tech stack, or how we can help your project.</p>
+        <div class="max-w-2xl mx-auto rounded-2xl border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm overflow-hidden fade-up">
+            <div class="p-6 flex flex-col gap-3 max-h-[360px] overflow-y-auto min-h-[120px]" id="chat-messages">
+                <div class="chat chat-start">
+                    <div class="chat-bubble bg-base-primary/80 border border-emerald/10 text-slate-400 text-sm">
+                        Hey! I'm the Altitudz AI assistant. Ask me about our services, tech stack, or how we can help your project.
+                    </div>
                 </div>
             </div>
-            <form class="inline-chat-input" id="chat-form">
-                <input type="text" id="chat-input" class="form-input" placeholder="e.g. What AI services do you offer?" autocomplete="off">
-                <button type="submit" class="btn btn-primary">
+            <form class="flex gap-3 p-4 border-t border-emerald/10 bg-base-primary/50" id="chat-form">
+                <input type="text" id="chat-input" class="input input-bordered flex-1 bg-base-secondary/60 border-emerald/10 text-slate-100 placeholder:text-slate-600 focus:border-emerald focus:outline-none" placeholder="e.g. What AI services do you offer?" autocomplete="off">
+                <button type="submit" class="btn bg-emerald text-base-primary hover:bg-emerald-light border-none gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4z"/><path d="m22 2-11 11"/></svg>
                     Send
                 </button>
@@ -131,36 +137,37 @@
     </div>
 </section>
 
-<!-- ── Contact ── -->
-<section id="contact" class="section">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-badge">Start a Project</span>
-            <h2 class="section-title">Let's Build Something</h2>
-            <p class="section-subtitle">Whether you need an AI system, a secure platform, or a full engineering team — we're ready.</p>
+<!-- Contact -->
+<section id="contact" class="py-28">
+    <div class="max-w-container mx-auto px-8">
+        <div class="text-center mb-16">
+            <span class="badge badge-outline border-emerald/20 bg-emerald-dim text-emerald font-mono text-xs tracking-widest uppercase">Start a Project</span>
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-100 tracking-tight mt-4 mb-3">Let's Build Something</h2>
+            <p class="text-base text-slate-500 max-w-xl mx-auto leading-relaxed">Whether you need an AI system, a secure platform, or a full engineering team — we're ready.</p>
         </div>
 
         {% if contact_form.errors %}
-        <div class="alert alert-error" style="max-width:640px;margin:0 auto 2rem;">
+        <div class="alert alert-error max-w-xl mx-auto mb-8">
+            <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-5 w-5" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
             <span>Please fix the errors below.</span>
         </div>
         {% endif %}
 
-        <form method="post" action="{% url 'website:contact' %}" class="form contact-form fade-up">
+        <form method="post" action="{% url 'website:contact' %}" class="max-w-xl mx-auto space-y-5 fade-up">
             {% csrf_token %}
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="name" class="form-label">Name</label>
-                    <input type="text" id="name" name="name" required class="form-input" placeholder="Your name">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="form-control">
+                    <label class="label" for="name"><span class="label-text text-slate-400 text-xs font-semibold">Name</span></label>
+                    <input type="text" id="name" name="name" required class="input input-bordered bg-base-secondary/60 border-emerald/10 text-slate-100 placeholder:text-slate-600 focus:border-emerald focus:outline-none" placeholder="Your name">
                 </div>
-                <div class="form-group">
-                    <label for="email" class="form-label">Email</label>
-                    <input type="email" id="email" name="email" required class="form-input" placeholder="you@company.com">
+                <div class="form-control">
+                    <label class="label" for="email"><span class="label-text text-slate-400 text-xs font-semibold">Email</span></label>
+                    <input type="email" id="email" name="email" required class="input input-bordered bg-base-secondary/60 border-emerald/10 text-slate-100 placeholder:text-slate-600 focus:border-emerald focus:outline-none" placeholder="you@company.com">
                 </div>
             </div>
-            <div class="form-group">
-                <label for="service" class="form-label">Service Needed</label>
-                <select id="service" name="service" class="form-input form-select">
+            <div class="form-control">
+                <label class="label" for="service"><span class="label-text text-slate-400 text-xs font-semibold">Service Needed</span></label>
+                <select id="service" name="service" class="select select-bordered bg-base-secondary/60 border-emerald/10 text-slate-100 focus:border-emerald focus:outline-none">
                     <option value="">Select a service...</option>
                     <option value="development">Development</option>
                     <option value="ai">Artificial Intelligence</option>
@@ -170,20 +177,20 @@
                     <option value="datascience">Data Science</option>
                 </select>
             </div>
-            <div class="form-group">
-                <label for="message" class="form-label">Message</label>
-                <textarea id="message" name="message" required rows="5" class="form-input form-textarea" placeholder="Tell us about your project..."></textarea>
+            <div class="form-control">
+                <label class="label" for="message"><span class="label-text text-slate-400 text-xs font-semibold">Message</span></label>
+                <textarea id="message" name="message" required rows="5" class="textarea textarea-bordered bg-base-secondary/60 border-emerald/10 text-slate-100 placeholder:text-slate-600 focus:border-emerald focus:outline-none" placeholder="Tell us about your project..."></textarea>
             </div>
-            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+            <button type="submit" class="btn w-full bg-emerald text-base-primary hover:bg-emerald-light border-none shadow-lg shadow-emerald-glow hover:-translate-y-0.5 transition-all">Send Message</button>
         </form>
 
-        <div class="contact-footer">
-            <span class="contact-or">or reach out directly</span>
-            <a href="mailto:hello@altitudz.dev" class="contact-email-link">hello@altitudz.dev</a>
-            <div class="contact-socials">
+        <div class="text-center mt-12">
+            <span class="block text-xs text-slate-600 mb-3">or reach out directly</span>
+            <a href="mailto:hello@altitudz.dev" class="text-base font-semibold text-emerald hover:opacity-80 transition-opacity">hello@altitudz.dev</a>
+            <div class="flex justify-center gap-6 mt-6">
                 {% for social in socials %}
-                <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social.name }}" class="social-link">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="social-icon">
+                <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social.name }}" class="text-slate-600 hover:text-emerald hover:-translate-y-1 transition-all p-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
                         <path d="{{ social.path }}"/>
                     </svg>
                 </a>
@@ -206,8 +213,13 @@
 
     function addMsg(text, isBot) {
         const div = document.createElement('div');
-        div.className = 'chat-msg ' + (isBot ? 'chat-msg-bot' : 'chat-msg-user');
-        div.innerHTML = '<p>' + text.replace(/\n/g, '<br>') + '</p>';
+        div.className = 'chat ' + (isBot ? 'chat-start' : 'chat-end');
+        const bubble = document.createElement('div');
+        bubble.className = isBot
+            ? 'chat-bubble bg-base-primary/80 border border-emerald/10 text-slate-400 text-sm'
+            : 'chat-bubble bg-emerald-dim border border-emerald/20 text-emerald-light text-sm';
+        bubble.innerHTML = text.replace(/\n/g, '<br>');
+        div.appendChild(bubble);
         messages.appendChild(div);
         messages.scrollTop = messages.scrollHeight;
     }
@@ -221,8 +233,8 @@
         input.disabled = true;
 
         const typing = document.createElement('div');
-        typing.className = 'chat-msg chat-msg-bot chat-typing';
-        typing.innerHTML = '<p><span class="typing-dots"><span>.</span><span>.</span><span>.</span></span></p>';
+        typing.className = 'chat chat-start';
+        typing.innerHTML = '<div class="chat-bubble bg-base-primary/80 border border-emerald/10 text-slate-400 text-sm"><span class="loading loading-dots loading-sm"></span></div>';
         messages.appendChild(typing);
         messages.scrollTop = messages.scrollHeight;
 

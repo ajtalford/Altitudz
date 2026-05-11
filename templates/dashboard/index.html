@@ -6,116 +6,133 @@
 {% block body %}
 {% include "components/navbar.html" with nav_context="dashboard" active="overview" %}
 
-<div class="dash-layout">
-    <main class="dash-main">
+<div class="pt-[4.25rem] min-h-screen relative z-10">
+    <main class="max-w-container mx-auto px-8 py-10">
         <!-- Welcome -->
-        <div class="dash-welcome">
+        <div class="flex flex-wrap items-start justify-between gap-4 mb-8">
             <div>
-                <h1 class="dash-title">Welcome back{% if user.first_name %}, {{ user.first_name }}{% endif %}</h1>
-                <p class="dash-subtitle">Here's what's happening with your projects.</p>
+                <h1 class="text-3xl font-extrabold text-slate-100 tracking-tight">Welcome back{% if user.first_name %}, {{ user.first_name }}{% endif %}</h1>
+                <p class="text-slate-500 text-sm mt-1">Here's what's happening with your projects.</p>
             </div>
-            <a href="{% url 'dashboard:new_conversation' %}" class="btn btn-primary">New Message</a>
+            <a href="{% url 'dashboard:new_conversation' %}" class="btn bg-emerald text-base-primary hover:bg-emerald-light border-none shadow-lg shadow-emerald-glow">New Message</a>
         </div>
 
         <!-- Stats Cards -->
-        <div class="dash-stats">
-            <div class="dash-stat-card">
-                <span class="dash-stat-label">Active Projects</span>
-                <span class="dash-stat-value">{{ active_projects }}</span>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+            <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm">
+                <div class="card-body p-5">
+                    <span class="text-xs font-medium text-slate-500 uppercase tracking-widest">Active Projects</span>
+                    <span class="text-2xl font-extrabold text-emerald font-mono mt-2">{{ active_projects }}</span>
+                </div>
             </div>
-            <div class="dash-stat-card">
-                <span class="dash-stat-label">Open Conversations</span>
-                <span class="dash-stat-value">{{ open_conversations }}</span>
+            <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm">
+                <div class="card-body p-5">
+                    <span class="text-xs font-medium text-slate-500 uppercase tracking-widest">Open Conversations</span>
+                    <span class="text-2xl font-extrabold text-emerald font-mono mt-2">{{ open_conversations }}</span>
+                </div>
             </div>
-            <div class="dash-stat-card">
-                <span class="dash-stat-label">Pending Invoices</span>
-                <span class="dash-stat-value">{{ pending_invoices }}</span>
+            <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm">
+                <div class="card-body p-5">
+                    <span class="text-xs font-medium text-slate-500 uppercase tracking-widest">Pending Invoices</span>
+                    <span class="text-2xl font-extrabold text-emerald font-mono mt-2">{{ pending_invoices }}</span>
+                </div>
             </div>
-            <div class="dash-stat-card">
-                <span class="dash-stat-label">Unread Messages</span>
-                <span class="dash-stat-value">{{ unread_messages }}</span>
+            <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm">
+                <div class="card-body p-5">
+                    <span class="text-xs font-medium text-slate-500 uppercase tracking-widest">Unread Messages</span>
+                    <span class="text-2xl font-extrabold text-emerald font-mono mt-2">{{ unread_messages }}</span>
+                </div>
             </div>
-            <div class="dash-stat-card">
-                <span class="dash-stat-label">Total Spent</span>
-                <span class="dash-stat-value">${{ total_spent|floatformat:0 }}</span>
+            <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm">
+                <div class="card-body p-5">
+                    <span class="text-xs font-medium text-slate-500 uppercase tracking-widest">Total Spent</span>
+                    <span class="text-2xl font-extrabold text-emerald font-mono mt-2">${{ total_spent|floatformat:0 }}</span>
+                </div>
             </div>
         </div>
 
         <!-- Two-column: Recent Messages + Invoices -->
-        <div class="dash-grid-2">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Recent Messages -->
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title">Recent Messages</h2>
-                    <a href="{% url 'dashboard:conversations' %}" class="link">View all</a>
-                </div>
-                <div class="card-body">
-                    {% if recent_conversations %}
-                        {% for convo in recent_conversations %}
-                        <a href="{% url 'dashboard:conversation_detail' convo.id %}" class="list-item">
-                            <div class="list-item-content">
-                                <span class="list-item-title">{{ convo.subject }}</span>
-                                <span class="list-item-meta">{{ convo.created_at|timesince }} ago</span>
+            <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm">
+                <div class="card-body p-0">
+                    <div class="flex items-center justify-between p-5 border-b border-emerald/10">
+                        <h2 class="font-bold text-slate-100">Recent Messages</h2>
+                        <a href="{% url 'dashboard:conversations' %}" class="text-xs font-medium text-emerald hover:opacity-80">View all</a>
+                    </div>
+                    <div class="p-5">
+                        {% if recent_conversations %}
+                            {% for convo in recent_conversations %}
+                            <a href="{% url 'dashboard:conversation_detail' convo.id %}" class="flex items-center justify-between py-3 border-b border-emerald/5 last:border-b-0 hover:pl-2 transition-all">
+                                <div class="flex flex-col gap-0.5">
+                                    <span class="text-sm font-semibold text-slate-100">{{ convo.subject }}</span>
+                                    <span class="text-xs text-slate-600">{{ convo.created_at|timesince }} ago</span>
+                                </div>
+                                <span class="badge badge-sm font-mono text-[0.65rem] {% if convo.status == 'open' %}bg-emerald/10 border-emerald/20 text-emerald{% elif convo.status == 'closed' %}bg-slate-500/10 border-slate-500/20 text-slate-500{% else %}bg-blue-500/10 border-blue-500/20 text-blue-400{% endif %}">{{ convo.get_status_display }}</span>
+                            </a>
+                            {% endfor %}
+                        {% else %}
+                            <div class="text-center py-10 text-slate-600 text-sm">
+                                <p>No conversations yet.</p>
+                                <a href="{% url 'dashboard:new_conversation' %}" class="text-emerald text-xs font-medium hover:opacity-80 mt-1 inline-block">Start one</a>
                             </div>
-                            <span class="badge badge-{{ convo.status }}">{{ convo.get_status_display }}</span>
-                        </a>
-                        {% endfor %}
-                    {% else %}
-                        <div class="empty-state">
-                            <p>No conversations yet.</p>
-                            <a href="{% url 'dashboard:new_conversation' %}" class="link">Start one</a>
-                        </div>
-                    {% endif %}
+                        {% endif %}
+                    </div>
                 </div>
             </div>
 
             <!-- Recent Invoices -->
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title">Recent Invoices</h2>
-                    <a href="{% url 'dashboard:invoices' %}" class="link">View all</a>
-                </div>
-                <div class="card-body">
-                    {% if recent_invoices %}
-                        {% for inv in recent_invoices %}
-                        <div class="list-item">
-                            <div class="list-item-content">
-                                <span class="list-item-title">${{ inv.amount }}</span>
-                                <span class="list-item-meta">Due {{ inv.due_date|date:"M d, Y" }}</span>
+            <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm">
+                <div class="card-body p-0">
+                    <div class="flex items-center justify-between p-5 border-b border-emerald/10">
+                        <h2 class="font-bold text-slate-100">Recent Invoices</h2>
+                        <a href="{% url 'dashboard:invoices' %}" class="text-xs font-medium text-emerald hover:opacity-80">View all</a>
+                    </div>
+                    <div class="p-5">
+                        {% if recent_invoices %}
+                            {% for inv in recent_invoices %}
+                            <div class="flex items-center justify-between py-3 border-b border-emerald/5 last:border-b-0 hover:pl-2 transition-all">
+                                <div class="flex flex-col gap-0.5">
+                                    <span class="text-sm font-semibold text-slate-100">${{ inv.amount }}</span>
+                                    <span class="text-xs text-slate-600">Due {{ inv.due_date|date:"M d, Y" }}</span>
+                                </div>
+                                <span class="badge badge-sm font-mono text-[0.65rem] {% if inv.status == 'paid' %}bg-emerald/10 border-emerald/20 text-emerald{% elif inv.status == 'pending' or inv.status == 'sent' %}bg-amber-500/10 border-amber-500/20 text-amber-400{% else %}bg-slate-500/10 border-slate-500/20 text-slate-500{% endif %}">{{ inv.get_status_display }}</span>
                             </div>
-                            <span class="badge badge-{{ inv.status }}">{{ inv.get_status_display }}</span>
-                        </div>
-                        {% endfor %}
-                    {% else %}
-                        <div class="empty-state">
-                            <p>No invoices yet.</p>
-                        </div>
-                    {% endif %}
+                            {% endfor %}
+                        {% else %}
+                            <div class="text-center py-10 text-slate-600 text-sm">
+                                <p>No invoices yet.</p>
+                            </div>
+                        {% endif %}
+                    </div>
                 </div>
             </div>
         </div>
+
         <!-- Activity Feed -->
-        <div class="card" style="margin-top: 1rem;">
-            <div class="card-header">
-                <h2 class="card-title">Recent Activity</h2>
-                <a href="{% url 'dashboard:analytics' %}" class="link">View analytics</a>
-            </div>
-            <div class="card-body">
-                {% if recent_activity %}
-                    {% for item in recent_activity %}
-                    <div class="list-item">
-                        <div class="list-item-content">
-                            <span class="list-item-title">{{ item.title }}</span>
-                            <span class="list-item-meta">{{ item.time|timesince }} ago</span>
+        <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm mt-4">
+            <div class="card-body p-0">
+                <div class="flex items-center justify-between p-5 border-b border-emerald/10">
+                    <h2 class="font-bold text-slate-100">Recent Activity</h2>
+                    <a href="{% url 'dashboard:analytics' %}" class="text-xs font-medium text-emerald hover:opacity-80">View analytics</a>
+                </div>
+                <div class="p-5">
+                    {% if recent_activity %}
+                        {% for item in recent_activity %}
+                        <div class="flex items-center justify-between py-3 border-b border-emerald/5 last:border-b-0 hover:pl-2 transition-all">
+                            <div class="flex flex-col gap-0.5">
+                                <span class="text-sm font-semibold text-slate-100">{{ item.title }}</span>
+                                <span class="text-xs text-slate-600">{{ item.time|timesince }} ago</span>
+                            </div>
+                            <span class="badge badge-sm font-mono text-[0.65rem] {% if item.status == 'active' or item.status == 'open' or item.status == 'paid' %}bg-emerald/10 border-emerald/20 text-emerald{% elif item.status == 'pending' or item.status == 'sent' %}bg-amber-500/10 border-amber-500/20 text-amber-400{% else %}bg-slate-500/10 border-slate-500/20 text-slate-500{% endif %}">{{ item.status }}</span>
                         </div>
-                        <span class="badge badge-{{ item.status }}">{{ item.status }}</span>
-                    </div>
-                    {% endfor %}
-                {% else %}
-                    <div class="empty-state">
-                        <p>No activity yet.</p>
-                    </div>
-                {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center py-10 text-slate-600 text-sm">
+                            <p>No activity yet.</p>
+                        </div>
+                    {% endif %}
+                </div>
             </div>
         </div>
     </main>

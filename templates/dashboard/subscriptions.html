@@ -5,23 +5,21 @@
 {% block body %}
 {% include "components/navbar.html" with nav_context="dashboard" active="subscriptions" %}
 
-<div class="dash-layout">
-    <main class="dash-main">
-        <div class="dash-welcome">
-            <div>
-                <h1 class="dash-title">Subscriptions</h1>
-                <p class="dash-subtitle">Your active plans and billing cycles.</p>
-            </div>
+<div class="pt-[4.25rem] min-h-screen relative z-10">
+    <main class="max-w-container mx-auto px-8 py-10">
+        <div class="mb-8">
+            <h1 class="text-3xl font-extrabold text-slate-100 tracking-tight">Subscriptions</h1>
+            <p class="text-slate-500 text-sm mt-1">Your active plans and billing cycles.</p>
         </div>
 
-        <div class="card">
-            <div class="card-body">
+        <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm">
+            <div class="card-body p-5">
                 {% if subscriptions %}
                     {% for sub in subscriptions %}
-                    <div class="list-item">
-                        <div class="list-item-content">
-                            <span class="list-item-title">{{ sub.plan_name }}</span>
-                            <span class="list-item-meta">
+                    <div class="flex items-center justify-between py-3 border-b border-emerald/5 last:border-b-0 hover:pl-2 transition-all">
+                        <div class="flex flex-col gap-0.5">
+                            <span class="text-sm font-semibold text-slate-100">{{ sub.plan_name }}</span>
+                            <span class="text-xs text-slate-600">
                                 {% if sub.current_period_end %}
                                     Renews {{ sub.current_period_end|date:"M d, Y" }}
                                 {% else %}
@@ -29,11 +27,11 @@
                                 {% endif %}
                             </span>
                         </div>
-                        <span class="badge badge-{{ sub.status }}">{{ sub.get_status_display }}</span>
+                        <span class="badge badge-sm font-mono text-[0.65rem] {% if sub.status == 'active' %}bg-emerald/10 border-emerald/20 text-emerald{% elif sub.status == 'trialing' %}bg-blue-500/10 border-blue-500/20 text-blue-400{% elif sub.status == 'canceled' or sub.status == 'inactive' %}bg-slate-500/10 border-slate-500/20 text-slate-500{% else %}bg-amber-500/10 border-amber-500/20 text-amber-400{% endif %}">{{ sub.get_status_display }}</span>
                     </div>
                     {% endfor %}
                 {% else %}
-                <div class="empty-state">
+                <div class="text-center py-10 text-slate-600 text-sm">
                     <p>No active subscriptions.</p>
                 </div>
                 {% endif %}

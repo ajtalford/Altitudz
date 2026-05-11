@@ -6,44 +6,44 @@
 {% block body %}
 {% include "components/navbar.html" %}
 
-<section class="auth-section">
-    <div class="auth-container">
-        <div class="auth-card">
-            <div class="auth-header">
-                <span class="section-badge">Client Portal</span>
-                <h1 class="auth-title">Welcome Back</h1>
-                <p class="auth-subtitle">Sign in to access your dashboard, conversations, and invoices.</p>
-            </div>
-
-            {% if form.errors %}
-            <div class="alert alert-error">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
-                <span>Invalid email or password. Please try again.</span>
-            </div>
-            {% endif %}
-
-            <form method="post" class="form">
-                {% csrf_token %}
-                <div class="form-group">
-                    <label for="username" class="form-label">Username</label>
-                    <input type="text" id="username" name="username" required autofocus class="form-input" placeholder="Your username">
+<section class="min-h-screen flex items-center justify-center px-8 pt-24 pb-16 relative z-10">
+    <div class="w-full max-w-md">
+        <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm">
+            <div class="card-body p-10">
+                <div class="text-center mb-8">
+                    <span class="badge badge-outline border-emerald/20 bg-emerald-dim text-emerald font-mono text-xs tracking-widest uppercase">Client Portal</span>
+                    <h1 class="text-2xl font-extrabold text-slate-100 mt-3 mb-2">Welcome Back</h1>
+                    <p class="text-sm text-slate-500 leading-relaxed">Sign in to access your dashboard, conversations, and invoices.</p>
                 </div>
-                <div class="form-group">
-                    <label for="password" class="form-label">Password</label>
-                    <input type="password" id="password" name="password" required class="form-input" placeholder="Your password">
+
+                {% if form.errors %}
+                <div class="alert alert-error mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-5 w-5" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <span>Invalid email or password. Please try again.</span>
                 </div>
-                <button type="submit" class="btn btn-primary btn-full">Sign In</button>
-            </form>
+                {% endif %}
 
-            <div class="auth-divider">
-                <span>or</span>
+                <form method="post" class="space-y-5">
+                    {% csrf_token %}
+                    <div class="form-control">
+                        <label class="label" for="username"><span class="label-text text-slate-400 text-xs font-semibold">Username</span></label>
+                        <input type="text" id="username" name="username" required autofocus class="input input-bordered bg-base-primary/60 border-emerald/10 text-slate-100 placeholder:text-slate-600 focus:border-emerald focus:outline-none" placeholder="Your username">
+                    </div>
+                    <div class="form-control">
+                        <label class="label" for="password"><span class="label-text text-slate-400 text-xs font-semibold">Password</span></label>
+                        <input type="password" id="password" name="password" required class="input input-bordered bg-base-primary/60 border-emerald/10 text-slate-100 placeholder:text-slate-600 focus:border-emerald focus:outline-none" placeholder="Your password">
+                    </div>
+                    <button type="submit" class="btn w-full bg-emerald text-base-primary hover:bg-emerald-light border-none shadow-lg shadow-emerald-glow">Sign In</button>
+                </form>
+
+                <div class="divider text-slate-600 text-xs uppercase tracking-widest">or</div>
+
+                <a href="{% url 'website:demo_login' %}" class="btn w-full btn-outline border-emerald/30 text-emerald hover:bg-emerald-dim hover:border-emerald">Try the Demo</a>
+
+                <p class="text-center text-xs text-slate-600 mt-6">
+                    Need an account? <a href="/#contact" class="text-emerald hover:opacity-80 font-medium">Get in touch</a> and we'll set you up.
+                </p>
             </div>
-
-            <a href="{% url 'website:demo_login' %}" class="btn btn-outline btn-full">Try the Demo</a>
-
-            <p class="auth-footer-text">
-                Need an account? <a href="/#contact" class="link">Get in touch</a> and we'll set you up.
-            </p>
         </div>
     </div>
 </section>

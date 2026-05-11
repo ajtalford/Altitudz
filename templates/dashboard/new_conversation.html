@@ -5,28 +5,26 @@
 {% block body %}
 {% include "components/navbar.html" with nav_context="dashboard" active="conversations" %}
 
-<div class="dash-layout">
-    <main class="dash-main">
-        <div class="dash-welcome">
-            <div>
-                <a href="{% url 'dashboard:conversations' %}" class="link">&larr; Back to Messages</a>
-                <h1 class="dash-title" style="margin-top:0.5rem;">New Message</h1>
-            </div>
+<div class="pt-[4.25rem] min-h-screen relative z-10">
+    <main class="max-w-container mx-auto px-8 py-10">
+        <div class="mb-8">
+            <a href="{% url 'dashboard:conversations' %}" class="text-xs font-medium text-emerald hover:opacity-80">&larr; Back to Messages</a>
+            <h1 class="text-3xl font-extrabold text-slate-100 tracking-tight mt-2">New Message</h1>
         </div>
 
-        <div class="card">
-            <div class="card-body">
-                <form method="post" class="form">
+        <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm">
+            <div class="card-body p-5">
+                <form method="post" class="space-y-5">
                     {% csrf_token %}
-                    <div class="form-group">
-                        <label for="subject" class="form-label">Subject</label>
-                        <input type="text" id="subject" name="subject" required class="form-input" placeholder="What's this about?">
+                    <div class="form-control">
+                        <label class="label" for="subject"><span class="label-text text-slate-400 text-xs font-semibold">Subject</span></label>
+                        <input type="text" id="subject" name="subject" required class="input input-bordered bg-base-primary/60 border-emerald/10 text-slate-100 placeholder:text-slate-600 focus:border-emerald focus:outline-none" placeholder="What's this about?">
                     </div>
-                    <div class="form-group">
-                        <label for="content" class="form-label">Message</label>
-                        <textarea id="content" name="content" required rows="6" class="form-input form-textarea" placeholder="Tell us what you need..."></textarea>
+                    <div class="form-control">
+                        <label class="label" for="content"><span class="label-text text-slate-400 text-xs font-semibold">Message</span></label>
+                        <textarea id="content" name="content" required rows="6" class="textarea textarea-bordered bg-base-primary/60 border-emerald/10 text-slate-100 placeholder:text-slate-600 focus:border-emerald focus:outline-none" placeholder="Tell us what you need..."></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary">Send Message</button>
+                    <button type="submit" class="btn bg-emerald text-base-primary hover:bg-emerald-light border-none shadow-lg shadow-emerald-glow">Send Message</button>
                 </form>
             </div>
         </div>

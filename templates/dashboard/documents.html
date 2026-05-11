@@ -5,42 +5,40 @@
 {% block body %}
 {% include "components/navbar.html" with nav_context="dashboard" active="documents" %}
 
-<div class="dash-layout">
-    <main class="dash-main">
-        <div class="dash-welcome">
-            <div>
-                <h1 class="dash-title">Documents</h1>
-                <p class="dash-subtitle">Your intake forms and project documents.</p>
-            </div>
+<div class="pt-[4.25rem] min-h-screen relative z-10">
+    <main class="max-w-container mx-auto px-8 py-10">
+        <div class="mb-8">
+            <h1 class="text-3xl font-extrabold text-slate-100 tracking-tight">Documents</h1>
+            <p class="text-slate-500 text-sm mt-1">Your intake forms and project documents.</p>
         </div>
 
-        <div class="card">
-            <div class="card-body">
+        <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm">
+            <div class="card-body p-0">
                 {% if intake_forms %}
-                <div class="table-wrap">
+                <div class="overflow-x-auto">
                     <table class="table">
                         <thead>
-                            <tr>
-                                <th>Service</th>
-                                <th>Status</th>
-                                <th>Submitted</th>
-                                <th>Message</th>
+                            <tr class="border-b border-emerald/10">
+                                <th class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Service</th>
+                                <th class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Status</th>
+                                <th class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Submitted</th>
+                                <th class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Message</th>
                             </tr>
                         </thead>
                         <tbody>
                             {% for form in intake_forms %}
-                            <tr>
-                                <td class="table-primary">{{ form.form_data.service|default:"General" }}</td>
-                                <td><span class="badge badge-{{ form.status }}">{{ form.get_status_display }}</span></td>
-                                <td class="table-muted">{{ form.submitted_at|date:"M d, Y" }}</td>
-                                <td>{{ form.form_data.message|truncatewords:12|default:"—" }}</td>
+                            <tr class="border-b border-emerald/5 hover:bg-emerald/[0.03]">
+                                <td class="text-sm font-semibold text-slate-100">{{ form.form_data.service|default:"General" }}</td>
+                                <td><span class="badge badge-sm font-mono text-[0.65rem] {% if form.status == 'active' or form.status == 'open' %}bg-emerald/10 border-emerald/20 text-emerald{% elif form.status == 'pending' or form.status == 'lead' %}bg-blue-500/10 border-blue-500/20 text-blue-400{% else %}bg-slate-500/10 border-slate-500/20 text-slate-500{% endif %}">{{ form.get_status_display }}</span></td>
+                                <td class="text-sm text-slate-600">{{ form.submitted_at|date:"M d, Y" }}</td>
+                                <td class="text-sm text-slate-400">{{ form.form_data.message|truncatewords:12|default:"—" }}</td>
                             </tr>
                             {% endfor %}
                         </tbody>
                     </table>
                 </div>
                 {% else %}
-                <div class="empty-state">
+                <div class="text-center py-10 text-slate-600 text-sm">
                     <p>No documents yet. Submit a contact form to get started.</p>
                 </div>
                 {% endif %}

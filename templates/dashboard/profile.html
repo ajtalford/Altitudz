@@ -5,46 +5,44 @@
 {% block body %}
 {% include "components/navbar.html" with nav_context="dashboard" active="profile" %}
 
-<div class="dash-layout">
-    <main class="dash-main">
-        <div class="dash-welcome">
-            <div>
-                <h1 class="dash-title">Profile</h1>
-                <p class="dash-subtitle">Your account and contact information.</p>
-            </div>
+<div class="pt-[4.25rem] min-h-screen relative z-10">
+    <main class="max-w-container mx-auto px-8 py-10">
+        <div class="mb-8">
+            <h1 class="text-3xl font-extrabold text-slate-100 tracking-tight">Profile</h1>
+            <p class="text-slate-500 text-sm mt-1">Your account and contact information.</p>
         </div>
 
-        <div class="card">
-            <div class="card-body">
+        <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm">
+            <div class="card-body p-5">
                 {% if client %}
-                <div class="profile-grid">
-                    <div class="profile-item">
-                        <span class="profile-label">Name</span>
-                        <span class="profile-value">{{ client.name }}</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="flex flex-col gap-1">
+                        <span class="text-[0.7rem] font-semibold text-slate-600 uppercase tracking-widest">Name</span>
+                        <span class="text-base text-slate-100 font-medium">{{ client.name }}</span>
                     </div>
-                    <div class="profile-item">
-                        <span class="profile-label">Email</span>
-                        <span class="profile-value">{{ client.email }}</span>
+                    <div class="flex flex-col gap-1">
+                        <span class="text-[0.7rem] font-semibold text-slate-600 uppercase tracking-widest">Email</span>
+                        <span class="text-base text-slate-100 font-medium">{{ client.email }}</span>
                     </div>
-                    <div class="profile-item">
-                        <span class="profile-label">Phone</span>
-                        <span class="profile-value">{{ client.phone|default:"Not set" }}</span>
+                    <div class="flex flex-col gap-1">
+                        <span class="text-[0.7rem] font-semibold text-slate-600 uppercase tracking-widest">Phone</span>
+                        <span class="text-base text-slate-100 font-medium">{{ client.phone|default:"Not set" }}</span>
                     </div>
-                    <div class="profile-item">
-                        <span class="profile-label">Company</span>
-                        <span class="profile-value">{{ client.company|default:"Not set" }}</span>
+                    <div class="flex flex-col gap-1">
+                        <span class="text-[0.7rem] font-semibold text-slate-600 uppercase tracking-widest">Company</span>
+                        <span class="text-base text-slate-100 font-medium">{{ client.company|default:"Not set" }}</span>
                     </div>
-                    <div class="profile-item">
-                        <span class="profile-label">Status</span>
-                        <span class="badge badge-{{ client.status }}">{{ client.get_status_display }}</span>
+                    <div class="flex flex-col gap-1">
+                        <span class="text-[0.7rem] font-semibold text-slate-600 uppercase tracking-widest">Status</span>
+                        <span class="badge badge-sm font-mono text-[0.65rem] w-fit {% if client.status == 'active' %}bg-emerald/10 border-emerald/20 text-emerald{% elif client.status == 'lead' %}bg-blue-500/10 border-blue-500/20 text-blue-400{% else %}bg-slate-500/10 border-slate-500/20 text-slate-500{% endif %}">{{ client.get_status_display }}</span>
                     </div>
-                    <div class="profile-item">
-                        <span class="profile-label">Member Since</span>
-                        <span class="profile-value">{{ client.created_at|date:"F Y" }}</span>
+                    <div class="flex flex-col gap-1">
+                        <span class="text-[0.7rem] font-semibold text-slate-600 uppercase tracking-widest">Member Since</span>
+                        <span class="text-base text-slate-100 font-medium">{{ client.created_at|date:"F Y" }}</span>
                     </div>
                 </div>
                 {% else %}
-                <div class="empty-state">
+                <div class="text-center py-10 text-slate-600 text-sm">
                     <p>No client profile linked to your account yet. Contact us to get set up.</p>
                 </div>
                 {% endif %}

@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="night">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,16 +8,45 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: ['class', '[data-theme="night"]'],
+            theme: {
+                extend: {
+                    colors: {
+                        base: {
+                            primary: '#0a0f1a',
+                            secondary: '#0f172a',
+                        },
+                        emerald: {
+                            DEFAULT: '#10b981',
+                            light: '#34d399',
+                            dim: 'rgba(16, 185, 129, 0.1)',
+                            glow: 'rgba(16, 185, 129, 0.15)',
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    maxWidth: {
+                        container: '1140px',
+                    },
+                },
+            },
+        }
+    </script>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
     {% block extra_css %}{% endblock %}
 </head>
-<body>
+<body class="bg-base-primary font-sans text-slate-400 antialiased overflow-x-hidden">
     {% if messages %}
-    <div class="toast-container">
+    <div class="toast toast-end toast-top z-[9999] mt-20">
         {% for message in messages %}
-        <div class="toast toast-{{ message.tags }}" onclick="this.remove()">
+        <div class="alert {% if message.tags == 'success' %}alert-success{% elif message.tags == 'error' %}alert-error{% elif message.tags == 'warning' %}alert-warning{% else %}alert-info{% endif %} cursor-pointer shadow-lg" onclick="this.remove()">
             <span>{{ message }}</span>
-            <button class="toast-close">&times;</button>
         </div>
         {% endfor %}
     </div>
