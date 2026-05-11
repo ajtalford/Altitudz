@@ -154,7 +154,7 @@ def demo_login(request):
 
 
 import json
-from django.http import JsonResponse
+from django.http import JsonResponse, HttpResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.conf import settings
 
@@ -174,8 +174,41 @@ If someone asks about pricing, tell them to fill out the contact form or email h
 If you don't know something specific, say so and suggest they reach out directly."""
 
 
+def _get_ai_reply(message):
+    """Get AI reply using Groq (Llama 3) with Anthropic as fallback."""
+    groq_key = getattr(settings, 'GROQ_API_KEY', '')
+    anthropic_key = getattr(settings, 'ANTHROPIC_API_KEY', '')
+
+    if groq_key:
+        from groq import Groq
+        client = Groq(api_key=groq_key)
+        response = client.chat.completions.create(
+            model="llama-3.3-70b-versatile",
+            max_tokens=256,
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": message},
+            ],
+        )
+        return response.choices[0].message.content
+
+    elif anthropic_key:
+        import anthropic
+        client = anthropic.Anthropic(api_key=anthropic_key)
+        response = client.messages.create(
+            model="claude-haiku-4-5-20251001",
+            max_tokens=256,
+            system=SYSTEM_PROMPT,
+            messages=[{"role": "user", "content": message}],
+        )
+        return response.content[0].text
+
+    return None
+
+
 @csrf_exempt
 def chat(request):
+    """Website chatbot endpoint."""
     if request.method != 'POST':
         return JsonResponse({'error': 'POST only'}, status=405)
 
@@ -185,24 +218,53 @@ def chat(request):
         if not message:
             return JsonResponse({'error': 'Empty message'}, status=400)
 
-        api_key = settings.ANTHROPIC_API_KEY
-        if not api_key:
+        reply = _get_ai_reply(message)
+        if not reply:
             return JsonResponse({
                 'reply': "I'm not configured yet. Please reach out to hello@altitudz.dev directly!"
             })
 
-        import anthropic
-        client = anthropic.Anthropic(api_key=api_key)
-        response = client.messages.create(
-            model="claude-haiku-4-5-20251001",
-            max_tokens=256,
-            system=SYSTEM_PROMPT,
-            messages=[{"role": "user", "content": message}],
-        )
-        reply = response.content[0].text
         return JsonResponse({'reply': reply})
 
     except Exception:
         return JsonResponse({
             'reply': "Sorry, I'm having trouble right now. Please try the contact form or email hello@altitudz.dev."
         })
+
+
+@csrf_exempt
+def sms_webhook(request):
+    """Twilio SMS webhook — receives incoming SMS, replies with AI."""
+    if request.method != 'POST':
+        return HttpResponse(status=405)
+
+    from twilio.twiml.messaging_response import MessagingResponse
+
+    incoming_msg = request.POST.get('Body', '').strip()
+    from_number = request.POST.get('From', '')
+
+    # Get AI reply
+    reply_text = _get_ai_reply(incoming_msg) if incoming_msg else "Hey! Send me a question about Altitudz services."
+
+    if not reply_text:
+        reply_text = "Thanks for reaching out! Email us at hello@altitudz.dev and we'll get back to you."
+
+    # Optionally log the conversation
+    from clients.models import Client
+    from conversations.models import Conversation, Message
+    try:
+        client = Client.objects.filter(phone=from_number).first()
+        if client:
+            convo, _ = Conversation.objects.get_or_create(
+                client=client, subject=f"SMS from {from_number}",
+                defaults={'status': 'open'},
+            )
+            Message.objects.create(conversation=convo, sender_type='client', content=incoming_msg)
+            Message.objects.create(conversation=convo, sender_type='staff', content=reply_text)
+    except Exception:
+        pass
+
+    # Build Twilio response
+    resp = MessagingResponse()
+    resp.message(reply_text)
+    return HttpResponse(str(resp), content_type='text/xml')

@@ -2,6 +2,7 @@ django
 django-environ
 psycopg2-binary
 anthropic
+groq
 stripe
 twilio
 pillow

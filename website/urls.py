@@ -8,4 +8,5 @@ urlpatterns = [
     path('contact/', views.contact, name='contact'),
     path('demo/', views.demo_login, name='demo_login'),
     path('chat/', views.chat, name='chat'),
+    path('sms/', views.sms_webhook, name='sms_webhook'),
 ]
