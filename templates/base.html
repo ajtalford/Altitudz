@@ -5,6 +5,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Altitudz — Building Smart Communities{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Altitudz builds smart communities through AI, development, cyber security, release management, and consulting. Python-first, production-grade.{% endblock %}">
+    <!-- Open Graph -->
+    <meta property="og:title" content="{% block og_title %}Altitudz — Building Smart Communities{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}We engineer the intelligent systems that power tomorrow's communities.{% endblock %}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Altitudz — Building Smart Communities">
+    <meta name="twitter:description" content="AI, Development, Security, Release Management, Consulting. Python-first.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -38,8 +48,9 @@
             },
         }
     </script>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
     {% block extra_css %}{% endblock %}
+    {% if ANALYTICS_ID %}<script defer data-domain="{{ ANALYTICS_DOMAIN }}" src="https://plausible.io/js/script.js"></script>{% endif %}
 </head>
 <body class="bg-base-primary font-sans text-slate-400 antialiased overflow-x-hidden">
     {% if messages %}

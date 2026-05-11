@@ -173,5 +173,9 @@ TWILIO_PHONE_NUMBER = env('TWILIO_PHONE_NUMBER', default='')
 GROQ_API_KEY = env('GROQ_API_KEY', default='')
 ANTHROPIC_API_KEY = env('ANTHROPIC_API_KEY', default='')
 
+# Analytics (Plausible — set domain to enable)
+ANALYTICS_ID = env('ANALYTICS_ID', default='')
+ANALYTICS_DOMAIN = env('ANALYTICS_DOMAIN', default='altitudz.dev')
+
 # CSRF for Railway
 CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS', default=['http://localhost:8000'])

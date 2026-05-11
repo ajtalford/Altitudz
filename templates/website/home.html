@@ -93,6 +93,31 @@
     </div>
 </section>
 
+<!-- Testimonials -->
+<section id="testimonials" class="py-28">
+    <div class="max-w-container mx-auto px-8">
+        <div class="text-center mb-16">
+            <span class="badge badge-outline border-emerald/20 bg-emerald-dim text-emerald font-mono text-xs tracking-widest uppercase">Testimonials</span>
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-100 tracking-tight mt-4 mb-3">What Clients Say</h2>
+            <p class="text-base text-slate-500 max-w-xl mx-auto leading-relaxed">Don't take our word for it — hear from the teams we've worked with.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {% for t in testimonials %}
+            <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm fade-up">
+                <div class="card-body">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-emerald/30 mb-2" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-4">{{ t.quote }}</p>
+                    <div class="mt-auto">
+                        <p class="text-sm font-semibold text-slate-100">{{ t.name }}</p>
+                        <p class="text-xs text-slate-500">{{ t.role }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
 <!-- Stack -->
 <section id="stack" class="py-28">
     <div class="max-w-container mx-auto px-8">
@@ -197,6 +222,19 @@
                 {% endfor %}
             </div>
         </div>
+    </div>
+</section>
+
+<!-- Newsletter -->
+<section class="py-20 border-t border-emerald/10">
+    <div class="max-w-container mx-auto px-8 text-center">
+        <h2 class="text-2xl font-extrabold text-slate-100 mb-2">Stay in the loop</h2>
+        <p class="text-sm text-slate-500 mb-6 max-w-md mx-auto">Get insights on AI, security, and engineering delivered to your inbox. No spam.</p>
+        <form method="post" action="{% url 'website:subscribe' %}" class="flex gap-3 max-w-md mx-auto">
+            {% csrf_token %}
+            <input type="email" name="email" required placeholder="you@company.com" class="input input-bordered flex-1 bg-base-secondary/60 border-emerald/10 text-slate-100 placeholder:text-slate-600 focus:border-emerald focus:outline-none">
+            <button type="submit" class="btn bg-emerald text-base-primary hover:bg-emerald-light border-none">Subscribe</button>
+        </form>
     </div>
 </section>
 

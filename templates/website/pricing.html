@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Pricing — Altitudz{% endblock %}
+{% block meta_description %}Transparent pricing for AI, development, security, and consulting services. Choose Starter, Pro, or Enterprise.{% endblock %}
+
+{% block body %}
+{% include "components/navbar.html" %}
+
+<div class="pt-[4.25rem] min-h-screen relative z-10">
+    <div class="max-w-container mx-auto px-8 py-28">
+        <div class="text-center mb-16">
+            <span class="badge badge-outline border-emerald/20 bg-emerald-dim text-emerald font-mono text-xs tracking-widest uppercase">Pricing</span>
+            <h1 class="text-4xl lg:text-5xl font-extrabold text-slate-100 tracking-tight mt-4 mb-3">Simple, Transparent Pricing</h1>
+            <p class="text-base text-slate-500 max-w-xl mx-auto leading-relaxed">No hidden fees. No surprises. Choose the plan that fits your needs.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {% for plan in plans %}
+            <div class="card glass-card border {% if plan.featured %}border-emerald/40 shadow-lg shadow-emerald-glow{% else %}border-emerald/10{% endif %} bg-base-secondary/60 backdrop-blur-sm relative {% if plan.featured %}scale-105{% endif %}">
+                {% if plan.featured %}
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+                    <span class="badge bg-emerald text-base-primary font-semibold text-xs px-4">Most Popular</span>
+                </div>
+                {% endif %}
+                <div class="card-body p-8">
+                    <h2 class="text-lg font-bold text-slate-100 mb-1">{{ plan.name }}</h2>
+                    <p class="text-sm text-slate-500 mb-6">{{ plan.description }}</p>
+                    <div class="mb-6">
+                        {% if plan.price == "Custom" %}
+                        <span class="text-4xl font-extrabold text-slate-100">Custom</span>
+                        {% else %}
+                        <span class="text-4xl font-extrabold text-slate-100">${{ plan.price }}</span>
+                        <span class="text-sm text-slate-500 ml-1">{{ plan.period }}</span>
+                        {% endif %}
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        {% for feature in plan.features %}
+                        <li class="flex items-start gap-2 text-sm text-slate-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+                            {{ feature }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    <a href="/#contact" class="btn w-full {% if plan.featured %}bg-emerald text-base-primary hover:bg-emerald-light border-none shadow-lg shadow-emerald-glow{% else %}btn-outline border-emerald/30 text-emerald hover:bg-emerald-dim hover:border-emerald{% endif %}">{{ plan.cta }}</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% include "components/footer.html" %}
+{% endblock %}
