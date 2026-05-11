@@ -202,7 +202,7 @@ def chat(request):
         reply = response.content[0].text
         return JsonResponse({'reply': reply})
 
-    except Exception as e:
+    except Exception:
         return JsonResponse({
             'reply': "Sorry, I'm having trouble right now. Please try the contact form or email hello@altitudz.dev."
         })

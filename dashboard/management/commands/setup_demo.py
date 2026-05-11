@@ -112,6 +112,6 @@ class Command(BaseCommand):
         )
 
         self.stdout.write(self.style.SUCCESS('Demo data setup complete!'))
-        self.stdout.write(f'  Login: demo / demo1234')
+        self.stdout.write('  Login: demo / demo1234')
         self.stdout.write(f'  Conversations: {Conversation.objects.filter(client=client).count()}')
         self.stdout.write(f'  Invoices: {Invoice.objects.filter(client=client).count()}')

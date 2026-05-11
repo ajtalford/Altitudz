@@ -1,0 +1,45 @@
+name: Tests
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install coverage ruff
+
+      - name: Lint with ruff
+        run: ruff check . --ignore E501
+
+      - name: Collect static files
+        run: python manage.py collectstatic --noinput
+        env:
+          SECRET_KEY: test-secret-key-for-ci
+
+      - name: Run tests with coverage
+        run: |
+          coverage run manage.py test --verbosity=2
+          coverage report --fail-under=80
+        env:
+          SECRET_KEY: test-secret-key-for-ci
+
+      - name: Coverage summary
+        run: coverage report
+        if: always()
+        env:
+          SECRET_KEY: test-secret-key-for-ci

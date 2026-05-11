@@ -1,4 +1,4 @@
-from django.test import TestCase, Client as TestClient
+from django.test import TestCase
 from clients.models import Client, IntakeForm
 
 
