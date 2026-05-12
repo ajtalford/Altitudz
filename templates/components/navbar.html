@@ -11,6 +11,7 @@
                 <li><a href="{% url 'dashboard:conversations' %}" class="text-xs font-medium {% if active == 'conversations' %}text-emerald{% else %}text-slate-500 hover:text-emerald{% endif %}">Messages</a></li>
                 <li><a href="{% url 'dashboard:invoices' %}" class="text-xs font-medium {% if active == 'invoices' %}text-emerald{% else %}text-slate-500 hover:text-emerald{% endif %}">Invoices</a></li>
                 <li><a href="{% url 'dashboard:documents' %}" class="text-xs font-medium {% if active == 'documents' %}text-emerald{% else %}text-slate-500 hover:text-emerald{% endif %}">Docs</a></li>
+                <li><a href="{% url 'dashboard:referrals' %}" class="text-xs font-medium {% if active == 'referrals' %}text-emerald{% else %}text-slate-500 hover:text-emerald{% endif %}">Referrals</a></li>
                 <li><a href="{% url 'dashboard:profile' %}" class="text-xs font-medium {% if active == 'profile' %}text-emerald{% else %}text-slate-500 hover:text-emerald{% endif %}">Profile</a></li>
                 {% else %}
                 <li><a href="#services" class="text-xs font-medium text-slate-500 hover:text-emerald transition-colors">Services</a></li>
@@ -51,6 +52,7 @@
         <a href="{% url 'dashboard:conversations' %}" class="text-lg font-medium {% if active == 'conversations' %}text-emerald{% else %}text-slate-400 hover:text-emerald{% endif %}">Messages</a>
         <a href="{% url 'dashboard:invoices' %}" class="text-lg font-medium {% if active == 'invoices' %}text-emerald{% else %}text-slate-400 hover:text-emerald{% endif %}">Invoices</a>
         <a href="{% url 'dashboard:documents' %}" class="text-lg font-medium {% if active == 'documents' %}text-emerald{% else %}text-slate-400 hover:text-emerald{% endif %}">Docs</a>
+        <a href="{% url 'dashboard:referrals' %}" class="text-lg font-medium {% if active == 'referrals' %}text-emerald{% else %}text-slate-400 hover:text-emerald{% endif %}">Referrals</a>
         <a href="{% url 'dashboard:profile' %}" class="text-lg font-medium {% if active == 'profile' %}text-emerald{% else %}text-slate-400 hover:text-emerald{% endif %}">Profile</a>
         <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="btn btn-outline border-emerald/30 text-emerald hover:bg-emerald-dim hover:border-emerald">Sign Out</button></form>
         {% else %}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Referrals — Altitudz{% endblock %}
+
+{% block body %}
+{% include "components/navbar.html" with nav_context="dashboard" active="referrals" %}
+
+<div class="pt-[4.25rem] min-h-screen relative z-10">
+    <main class="max-w-container mx-auto px-8 py-10">
+        <div class="mb-8">
+            <h1 class="text-3xl font-extrabold text-slate-100 tracking-tight">Referrals</h1>
+            <p class="text-slate-500 text-sm mt-1">Invite others to Altitudz and earn rewards.</p>
+        </div>
+
+        <!-- Referral Code Card -->
+        <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm mb-6">
+            <div class="card-body">
+                <h2 class="text-lg font-bold text-slate-100 mb-4">Your Referral Code</h2>
+                {% if referral_code %}
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                    <div class="bg-base-primary/80 border border-emerald/20 rounded-lg px-8 py-4 text-center">
+                        <span id="ref-code" class="text-3xl font-extrabold font-mono tracking-[0.25em] text-emerald">{{ referral_code }}</span>
+                    </div>
+                    <button onclick="copyCode()" class="btn btn-sm bg-emerald text-base-primary hover:bg-emerald-light border-none shadow-lg shadow-emerald-glow">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                        <span id="copy-btn-text">Copy Code</span>
+                    </button>
+                </div>
+
+                <!-- Referral Link -->
+                <div class="mt-6">
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Referral Link</p>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <input id="ref-link" type="text" readonly value="https://altitudz.dev/signup/?ref={{ referral_code }}" class="input input-sm bg-base-primary/80 border-emerald/10 text-slate-300 font-mono text-xs flex-1" />
+                        <button onclick="copyLink()" class="btn btn-sm btn-outline border-emerald/30 text-emerald hover:bg-emerald-dim hover:border-emerald">
+                            <span id="copy-link-text">Copy Link</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Share Section -->
+                <div class="mt-6 pt-4 border-t border-emerald/10">
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3">Share</p>
+                    <div class="flex gap-3">
+                        <a href="mailto:?subject=Join%20Altitudz&body=Sign%20up%20using%20my%20referral%20link%3A%20https%3A%2F%2Faltitudz.dev%2Fsignup%2F%3Fref%3D{{ referral_code }}" class="btn btn-sm btn-outline border-emerald/30 text-emerald hover:bg-emerald-dim hover:border-emerald">Email</a>
+                        <a href="https://twitter.com/intent/tweet?text=Check%20out%20Altitudz%20%E2%80%94%20sign%20up%20with%20my%20link%3A%20https%3A%2F%2Faltitudz.dev%2Fsignup%2F%3Fref%3D{{ referral_code }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline border-emerald/30 text-emerald hover:bg-emerald-dim hover:border-emerald">Twitter</a>
+                        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Faltitudz.dev%2Fsignup%2F%3Fref%3D{{ referral_code }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline border-emerald/30 text-emerald hover:bg-emerald-dim hover:border-emerald">LinkedIn</a>
+                    </div>
+                </div>
+                {% else %}
+                <div class="text-center py-6 text-slate-600 text-sm">
+                    <p>No referral code available. Please contact support.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Referred People Table -->
+        <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm">
+            <div class="card-body p-0">
+                <div class="px-6 pt-6 pb-4">
+                    <h2 class="text-lg font-bold text-slate-100">People You've Referred</h2>
+                </div>
+                {% if referrals %}
+                <div class="overflow-x-auto">
+                    <table class="table">
+                        <thead>
+                            <tr class="border-b border-emerald/10">
+                                <th class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Email</th>
+                                <th class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Status</th>
+                                <th class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ref in referrals %}
+                            <tr class="border-b border-emerald/5 hover:bg-emerald/[0.03]">
+                                <td class="text-sm font-semibold text-slate-100">{{ ref.referred_email }}</td>
+                                <td><span class="badge badge-sm font-mono text-[0.65rem] {% if ref.status == 'rewarded' %}bg-emerald/10 border-emerald/20 text-emerald{% elif ref.status == 'signed_up' %}bg-blue-500/10 border-blue-500/20 text-blue-400{% else %}bg-amber-500/10 border-amber-500/20 text-amber-400{% endif %}">{{ ref.get_status_display }}</span></td>
+                                <td class="text-sm text-slate-600">{{ ref.created_at|date:"M d, Y" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-10 text-slate-600 text-sm">
+                    <p>No referrals yet. Share your code to get started!</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+</div>
+
+{% include "components/footer.html" %}
+
+<script>
+function copyCode() {
+    navigator.clipboard.writeText(document.getElementById('ref-code').textContent.trim());
+    var btn = document.getElementById('copy-btn-text');
+    btn.textContent = 'Copied!';
+    setTimeout(function() { btn.textContent = 'Copy Code'; }, 2000);
+}
+function copyLink() {
+    navigator.clipboard.writeText(document.getElementById('ref-link').value);
+    var btn = document.getElementById('copy-link-text');
+    btn.textContent = 'Copied!';
+    setTimeout(function() { btn.textContent = 'Copy Link'; }, 2000);
+}
+</script>
+{% endblock %}

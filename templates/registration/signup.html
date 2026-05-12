@@ -25,6 +25,7 @@
 
                 <form method="post" class="space-y-5">
                     {% csrf_token %}
+                    {% if request.GET.ref %}<input type="hidden" name="ref" value="{{ request.GET.ref }}">{% endif %}
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="form-control">
                             <label class="label" for="name"><span class="label-text text-slate-400 text-xs font-semibold">Full Name</span></label>

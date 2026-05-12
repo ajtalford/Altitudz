@@ -12,5 +12,6 @@ urlpatterns = [
     path('invoices/', views.invoices, name='invoices'),
     path('subscriptions/', views.subscriptions, name='subscriptions'),
     path('documents/', views.documents, name='documents'),
+    path('referrals/', views.referrals, name='referrals'),
     path('profile/', views.profile, name='profile'),
 ]

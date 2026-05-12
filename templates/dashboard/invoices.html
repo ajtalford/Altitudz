@@ -23,6 +23,7 @@
                                 <th class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Status</th>
                                 <th class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Due Date</th>
                                 <th class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Created</th>
+                                <th class="text-xs font-semibold text-slate-500 uppercase tracking-widest"></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -32,6 +33,7 @@
                                 <td><span class="badge badge-sm font-mono text-[0.65rem] {% if inv.status == 'paid' %}bg-emerald/10 border-emerald/20 text-emerald{% elif inv.status == 'pending' or inv.status == 'sent' %}bg-amber-500/10 border-amber-500/20 text-amber-400{% elif inv.status == 'overdue' or inv.status == 'past_due' %}bg-red-500/10 border-red-500/20 text-red-400{% else %}bg-slate-500/10 border-slate-500/20 text-slate-500{% endif %}">{{ inv.get_status_display }}</span></td>
                                 <td class="text-sm text-slate-400">{{ inv.due_date|date:"M d, Y" }}</td>
                                 <td class="text-sm text-slate-600">{{ inv.created_at|date:"M d, Y" }}</td>
+                                <td>{% if inv.status != 'paid' %}<a href="{% url 'payments:create_checkout' inv.id %}" class="btn btn-xs bg-emerald text-base-primary hover:bg-emerald-light border-none shadow-sm shadow-emerald-glow">Pay Now</a>{% endif %}</td>
                             </tr>
                             {% endfor %}
                         </tbody>

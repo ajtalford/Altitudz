@@ -335,12 +335,26 @@ def signup(request):
         )
 
         # Create client profile
-        Client.objects.create(
+        new_client = Client.objects.create(
             name=name,
             email=email,
             company=company,
             status='active',
         )
+
+        # Handle referral code
+        ref_code = request.POST.get('ref', '') or request.GET.get('ref', '')
+        if ref_code:
+            from clients.models import Referral
+            try:
+                referrer = Client.objects.get(referral_code=ref_code)
+                Referral.objects.create(
+                    referrer=referrer,
+                    referred_email=email,
+                    status='signed_up',
+                )
+            except Client.DoesNotExist:
+                pass
 
         # Send welcome email
         try:

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Payment Cancelled — Altitudz{% endblock %}
+
+{% block body %}
+{% include "components/navbar.html" with nav_context="dashboard" active="invoices" %}
+
+<div class="pt-[4.25rem] min-h-screen relative z-10">
+    <main class="max-w-container mx-auto px-8 py-10">
+        <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm max-w-lg mx-auto mt-16">
+            <div class="card-body text-center py-14">
+                <div class="w-16 h-16 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mx-auto mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </div>
+                <h1 class="text-2xl font-extrabold text-slate-100 mb-2">Payment Cancelled</h1>
+                <p class="text-slate-500 text-sm mb-8">Your payment was not processed. You can try again anytime.</p>
+                <a href="{% url 'dashboard:invoices' %}" class="btn bg-emerald text-base-primary hover:bg-emerald-light border-none shadow-lg shadow-emerald-glow">Back to Invoices</a>
+            </div>
+        </div>
+    </main>
+</div>
+
+{% include "components/footer.html" %}
+{% endblock %}

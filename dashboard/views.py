@@ -7,7 +7,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.utils import timezone
 
-from clients.models import Client, IntakeForm
+from clients.models import Client, IntakeForm, Referral
 from conversations.models import Conversation, Message
 from payments.models import Invoice, Subscription
 
@@ -249,6 +249,21 @@ def invoices(request):
     return render(request, 'dashboard/invoices.html', {
         'nav_context': 'dashboard',
         'invoices': page,
+    })
+
+
+@login_required
+def referrals(request):
+    client = _get_client(request.user)
+    referral_list = []
+    referral_code = ''
+    if client:
+        referral_code = client.referral_code
+        referral_list = Referral.objects.filter(referrer=client).order_by('-created_at')
+    return render(request, 'dashboard/referrals.html', {
+        'nav_context': 'dashboard',
+        'referral_code': referral_code,
+        'referrals': referral_list,
     })
 
 
