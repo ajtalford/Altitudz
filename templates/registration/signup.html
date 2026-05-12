@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sign Up — Altitudz{% endblock %}
+
+{% block body %}
+{% include "components/navbar.html" %}
+
+<section class="min-h-screen flex items-center justify-center px-8 pt-24 pb-16 relative z-10">
+    <div class="w-full max-w-md">
+        <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm">
+            <div class="card-body p-10">
+                <div class="text-center mb-8">
+                    <span class="badge badge-outline border-emerald/20 bg-emerald-dim text-emerald font-mono text-xs tracking-widest uppercase">Get Started</span>
+                    <h1 class="text-2xl font-extrabold text-slate-100 mt-3 mb-2">Create Your Account</h1>
+                    <p class="text-sm text-slate-500 leading-relaxed">Sign up to access your client dashboard, conversations, and invoices.</p>
+                </div>
+
+                {% if error %}
+                <div class="alert alert-error mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-5 w-5" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <span>{{ error }}</span>
+                </div>
+                {% endif %}
+
+                <form method="post" class="space-y-5">
+                    {% csrf_token %}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="form-control">
+                            <label class="label" for="name"><span class="label-text text-slate-400 text-xs font-semibold">Full Name</span></label>
+                            <input type="text" id="name" name="name" required value="{{ form_data.name|default:'' }}" class="input input-bordered bg-base-primary/60 border-emerald/10 text-slate-100 placeholder:text-slate-600 focus:border-emerald focus:outline-none" placeholder="Your name">
+                        </div>
+                        <div class="form-control">
+                            <label class="label" for="company"><span class="label-text text-slate-400 text-xs font-semibold">Company</span></label>
+                            <input type="text" id="company" name="company" value="{{ form_data.company|default:'' }}" class="input input-bordered bg-base-primary/60 border-emerald/10 text-slate-100 placeholder:text-slate-600 focus:border-emerald focus:outline-none" placeholder="Company name">
+                        </div>
+                    </div>
+                    <div class="form-control">
+                        <label class="label" for="email"><span class="label-text text-slate-400 text-xs font-semibold">Email</span></label>
+                        <input type="email" id="email" name="email" required value="{{ form_data.email|default:'' }}" class="input input-bordered bg-base-primary/60 border-emerald/10 text-slate-100 placeholder:text-slate-600 focus:border-emerald focus:outline-none" placeholder="you@company.com">
+                    </div>
+                    <div class="form-control">
+                        <label class="label" for="password"><span class="label-text text-slate-400 text-xs font-semibold">Password</span></label>
+                        <input type="password" id="password" name="password" required class="input input-bordered bg-base-primary/60 border-emerald/10 text-slate-100 placeholder:text-slate-600 focus:border-emerald focus:outline-none" placeholder="Min. 8 characters">
+                    </div>
+                    <div class="form-control">
+                        <label class="label" for="password_confirm"><span class="label-text text-slate-400 text-xs font-semibold">Confirm Password</span></label>
+                        <input type="password" id="password_confirm" name="password_confirm" required class="input input-bordered bg-base-primary/60 border-emerald/10 text-slate-100 placeholder:text-slate-600 focus:border-emerald focus:outline-none" placeholder="Re-enter your password">
+                    </div>
+                    <button type="submit" class="btn w-full bg-emerald text-base-primary hover:bg-emerald-light border-none shadow-lg shadow-emerald-glow">Create Account</button>
+                </form>
+
+                <p class="text-center text-xs text-slate-600 mt-6">
+                    Already have an account? <a href="{% url 'login' %}" class="text-emerald hover:opacity-80 font-medium">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% include "components/footer.html" %}
+{% endblock %}

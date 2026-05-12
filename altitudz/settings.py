@@ -177,5 +177,10 @@ ANTHROPIC_API_KEY = env('ANTHROPIC_API_KEY', default='')
 ANALYTICS_ID = env('ANALYTICS_ID', default='')
 ANALYTICS_DOMAIN = env('ANALYTICS_DOMAIN', default='altitudz.dev')
 
+# Email settings
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'  # prints to terminal in dev
+DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='Altitudz <hello@altitudz.dev>')
+NOTIFICATION_EMAIL = env('NOTIFICATION_EMAIL', default='hello@altitudz.dev')
+
 # CSRF for Railway
 CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS', default=['http://localhost:8000'])

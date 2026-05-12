@@ -11,6 +11,8 @@ urlpatterns = [
     path('demo/', views.demo_login, name='demo_login'),
     path('chat/', views.chat, name='chat'),
     path('sms/', views.sms_webhook, name='sms_webhook'),
+    path('case-studies/', views.case_studies, name='case_studies'),
+    path('signup/', views.signup, name='signup'),
     path('robots.txt', views.robots_txt, name='robots_txt'),
     path('sitemap.xml', views.sitemap_xml, name='sitemap_xml'),
 ]

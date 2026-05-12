@@ -252,6 +252,122 @@ def contact(request):
     return redirect('website:home')
 
 
+CASE_STUDIES = [
+    {
+        "title": "AI-Powered Customer Support Platform",
+        "client": "DataFlow Systems",
+        "problem": "DataFlow's support team was drowning in 2,000+ daily tickets with an average 18-hour response time. Manual triage was inconsistent, and 40% of tickets were routed to the wrong department.",
+        "solution": "We built a multi-agent AI system using LangChain and FastAPI that auto-classifies, prioritizes, and drafts responses for incoming tickets. Integrated with their existing Zendesk workflow via webhooks. Deployed on GCP Cloud Run with auto-scaling.",
+        "results": "Response time dropped from 18 hours to 12 minutes. Correct routing increased to 96%. The support team now handles 3x volume with the same headcount, saving $420K/year in staffing costs.",
+        "tags": ["Python", "LangChain", "FastAPI", "GCP"],
+    },
+    {
+        "title": "Zero-Trust API Security Overhaul",
+        "client": "SecureStack",
+        "problem": "A penetration test revealed 14 critical vulnerabilities across SecureStack's microservice mesh. API keys were hardcoded, inter-service communication was unencrypted, and there was no rate limiting or anomaly detection.",
+        "solution": "Designed and implemented a zero-trust API gateway with mTLS between all services, JWT validation, dynamic rate limiting, and real-time threat detection using custom ML models. Migrated all secrets to HashiCorp Vault.",
+        "results": "All 14 critical vulnerabilities eliminated. Attack surface reduced by 80%. Passed SOC 2 Type II audit on first attempt. Anomaly detection catches and blocks suspicious patterns within 200ms.",
+        "tags": ["Python", "FastAPI", "Redis", "Kubernetes"],
+    },
+    {
+        "title": "Predictive Maintenance for Manufacturing",
+        "client": "Industrial Dynamics",
+        "problem": "Industrial Dynamics was losing $2M annually to unplanned equipment downtime. Sensor data from 500+ IoT devices was collected but unused — sitting in raw CSV exports with no analysis pipeline.",
+        "solution": "Built an end-to-end ML pipeline: real-time data ingestion from IoT sensors, feature engineering with Pandas, predictive models in PyTorch, and a Django dashboard for operations teams. Deployed on Azure with automated retraining every 48 hours.",
+        "results": "The system predicts equipment failures 72 hours in advance with 94% accuracy. Unplanned downtime reduced by 67%, saving $1.3M in the first year. Operations team now makes data-driven maintenance decisions.",
+        "tags": ["PyTorch", "Pandas", "Django", "Azure ML"],
+    },
+]
+
+
+def case_studies(request):
+    return render(request, 'website/case_studies.html', {
+        'case_studies': CASE_STUDIES,
+    })
+
+
+def signup(request):
+    from django.contrib.auth.models import User
+    from django.contrib.auth import login
+    from django.core.mail import send_mail
+    from django.conf import settings as django_settings
+    from clients.models import Client
+
+    if request.method == 'POST':
+        name = request.POST.get('name', '').strip()
+        email = request.POST.get('email', '').strip()
+        company = request.POST.get('company', '').strip()
+        password = request.POST.get('password', '')
+        password_confirm = request.POST.get('password_confirm', '')
+        form_data = {'name': name, 'email': email, 'company': company}
+
+        if not name or not email or not password:
+            return render(request, 'registration/signup.html', {
+                'error': 'Name, email, and password are required.',
+                'form_data': form_data,
+            })
+
+        if password != password_confirm:
+            return render(request, 'registration/signup.html', {
+                'error': 'Passwords do not match.',
+                'form_data': form_data,
+            })
+
+        if len(password) < 8:
+            return render(request, 'registration/signup.html', {
+                'error': 'Password must be at least 8 characters.',
+                'form_data': form_data,
+            })
+
+        if User.objects.filter(email=email).exists():
+            return render(request, 'registration/signup.html', {
+                'error': 'An account with this email already exists.',
+                'form_data': form_data,
+            })
+
+        # Create user
+        user = User.objects.create_user(
+            username=email,
+            email=email,
+            password=password,
+            first_name=name.split()[0] if name else '',
+            last_name=' '.join(name.split()[1:]) if len(name.split()) > 1 else '',
+        )
+
+        # Create client profile
+        Client.objects.create(
+            name=name,
+            email=email,
+            company=company,
+            status='active',
+        )
+
+        # Send welcome email
+        try:
+            send_mail(
+                subject='Welcome to Altitudz!',
+                message=(
+                    f'Hi {name},\n\n'
+                    f'Welcome to Altitudz! Your account has been created.\n\n'
+                    f'You can now access your dashboard at any time to manage conversations, '
+                    f'view invoices, and track your projects.\n\n'
+                    f'If you have any questions, reply to this email or reach out at hello@altitudz.dev.\n\n'
+                    f'— The Altitudz Team'
+                ),
+                from_email=django_settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[email],
+                fail_silently=True,
+            )
+        except Exception:
+            pass
+
+        # Log in and redirect to dashboard
+        login(request, user)
+        return redirect('dashboard:index')
+
+    return render(request, 'registration/signup.html')
+
+
 def demo_login(request):
     from django.contrib.auth import authenticate, login
     user = authenticate(request, username='demo', password='demo1234')

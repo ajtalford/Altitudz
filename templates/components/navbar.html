@@ -16,6 +16,7 @@
                 <li><a href="#services" class="text-xs font-medium text-slate-500 hover:text-emerald transition-colors">Services</a></li>
                 <li><a href="#projects" class="text-xs font-medium text-slate-500 hover:text-emerald transition-colors">Projects</a></li>
                 <li><a href="#stack" class="text-xs font-medium text-slate-500 hover:text-emerald transition-colors">Stack</a></li>
+                <li><a href="{% url 'content:blog_list' %}" class="text-xs font-medium text-slate-500 hover:text-emerald transition-colors">Blog</a></li>
                 <li><a href="{% url 'website:pricing' %}" class="text-xs font-medium text-slate-500 hover:text-emerald transition-colors">Pricing</a></li>
                 <li><a href="#contact" class="text-xs font-medium text-slate-500 hover:text-emerald transition-colors">Contact</a></li>
                 {% endif %}
@@ -56,6 +57,7 @@
         <a href="#services" class="text-lg font-medium text-slate-400 hover:text-emerald">Services</a>
         <a href="#projects" class="text-lg font-medium text-slate-400 hover:text-emerald">Projects</a>
         <a href="#stack" class="text-lg font-medium text-slate-400 hover:text-emerald">Stack</a>
+        <a href="{% url 'content:blog_list' %}" class="text-lg font-medium text-slate-400 hover:text-emerald">Blog</a>
         <a href="{% url 'website:pricing' %}" class="text-lg font-medium text-slate-400 hover:text-emerald">Pricing</a>
         <a href="#contact" class="text-lg font-medium text-slate-400 hover:text-emerald">Contact</a>
             {% if user.is_authenticated %}

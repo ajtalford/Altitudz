@@ -1,2 +1,13 @@
+from django.shortcuts import render, get_object_or_404
 
-# Create your views here.
+from .models import BlogPost
+
+
+def blog_list(request):
+    posts = BlogPost.objects.filter(published=True)
+    return render(request, 'content/blog_list.html', {'posts': posts})
+
+
+def blog_detail(request, slug):
+    post = get_object_or_404(BlogPost, slug=slug, published=True)
+    return render(request, 'content/blog_detail.html', {'post': post})

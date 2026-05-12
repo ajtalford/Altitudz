@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Blog — Altitudz{% endblock %}
+{% block meta_description %}Insights on AI, development, security, and engineering from the Altitudz team.{% endblock %}
+
+{% block body %}
+{% include "components/navbar.html" %}
+
+<div class="pt-[4.25rem] min-h-screen relative z-10">
+    <div class="max-w-container mx-auto px-8 py-16">
+        <div class="text-center mb-10">
+            <span class="badge badge-outline border-emerald/20 bg-emerald-dim text-emerald font-mono text-xs tracking-widest uppercase">Blog</span>
+            <h1 class="text-4xl lg:text-5xl font-extrabold text-slate-100 tracking-tight mt-4 mb-3">Insights & Ideas</h1>
+            <p class="text-base text-slate-500 max-w-xl mx-auto leading-relaxed">Thoughts on AI, development, security, and building smart communities.</p>
+        </div>
+
+        {% if posts %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
+            {% for post in posts %}
+            <div class="card glass-card border border-emerald/10 bg-base-secondary/60 backdrop-blur-sm hover:border-emerald/30 hover:-translate-y-1 transition-all duration-300 group">
+                {% if post.featured_image %}
+                <figure class="px-4 pt-4">
+                    <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="rounded-xl w-full h-40 object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                </figure>
+                {% endif %}
+                <div class="card-body">
+                    <p class="text-xs text-slate-600 font-mono">{{ post.created_at|date:"M d, Y" }}{% if post.author %} &middot; {{ post.author.get_full_name|default:post.author.username }}{% endif %}</p>
+                    <h2 class="card-title text-slate-100 text-lg group-hover:text-emerald transition-colors">{{ post.title }}</h2>
+                    {% if post.excerpt %}
+                    <p class="text-sm text-slate-500 leading-relaxed">{{ post.excerpt|truncatewords:30 }}</p>
+                    {% endif %}
+                    <div class="card-actions mt-3">
+                        <a href="{% url 'content:blog_detail' post.slug %}" class="text-sm font-medium text-emerald hover:opacity-80 transition-opacity">Read more &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-20">
+            <p class="text-slate-500">No posts yet. Check back soon!</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% include "components/footer.html" %}
+{% endblock %}
