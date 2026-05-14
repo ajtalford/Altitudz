@@ -14,20 +14,20 @@
 - [x] PostgreSQL ready (DATABASE_URL)
 - [x] Railway deployment config (Procfile, whitenoise, gunicorn)
 
-## Phase 2 — Growth & Conversion (NEXT)
-- [ ] SEO: meta tags, Open Graph images, sitemap.xml, robots.txt
-- [ ] Blog/Content: publish articles using existing CMS models
-- [ ] Testimonials section on homepage
-- [ ] Case studies: detailed project stories with results
-- [ ] Pricing page: Starter/Pro/Enterprise packages
-- [ ] Email capture: newsletter signup, lead magnet
-- [ ] Analytics tracking: Google Analytics or Plausible
-- [ ] Email notifications: new lead, new message, new invoice
-- [ ] Automated client onboarding: signup → account → welcome email → dashboard
-- [ ] Referral system: clients refer others, get discount
-- [ ] Stripe payments: accept money directly on site
+## Phase 2 — Growth & Conversion (DONE)
+- [x] SEO: meta tags, Open Graph, sitemap.xml, robots.txt
+- [x] Blog/Content: publish articles using existing CMS models
+- [x] Testimonials section on homepage
+- [x] Case studies: detailed project stories with results
+- [x] Pricing page: Starter/Pro/Enterprise packages
+- [x] Email capture: newsletter signup
+- [x] Analytics tracking: Plausible (configurable via env var)
+- [x] Email notifications: Django signals on new lead/message
+- [x] Automated client onboarding: signup → account → welcome email → dashboard
+- [x] Referral system: codes, tracking, share buttons
+- [x] Stripe payments: checkout sessions, webhooks, Pay Now button
 
-## Phase 3 — Scale & Automation
+## Phase 3 — Scale & Automation (NEXT)
 - [ ] AI Feature Builder: client uploads mockup → AI generates code → preview → approve → deploy
 - [ ] File uploads in conversations (images, docs)
 - [ ] PDF invoice generation (download/email)
@@ -51,7 +51,7 @@
 - [ ] Favicon + meta tags
 - [ ] 404/500 styled error pages
 - [ ] Password reset flow
-- [ ] Chatbot UX refinement (placement, conversation history)
+- [ ] Chatbot UX refinement (conversation history persistence)
 - [ ] Custom domain setup
 - [ ] Profile photo upload
 - [ ] Dark/light theme toggle
